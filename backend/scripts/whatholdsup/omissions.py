@@ -313,7 +313,7 @@ def redact(reason: str, source: str, held_text: str, min_words: int = REDACT_WOR
 
 def record(case: Path, f: dict, *, outcome: str, reason: str, by: str, element: str = "",
            ruling: str | None = None, on_page: str | None = None, after: str | None = None,
-           held_text: str | None = None, reason_for_reader: str = "") -> dict:
+           held_text: str | None = None, reason_for_reader: str = "", model_verdict: str | None = None) -> dict:
     """Write one decision: the public entry (no source text) to omissions.json,
     the quotation itself to rulings/omissions.jsonl. Returns the public entry.
     With HELD_TEXT (the finding's source's text, or {sid: text} for every held
@@ -341,6 +341,7 @@ def record(case: Path, f: dict, *, outcome: str, reason: str, by: str, element: 
          "at": f.get("at"), "quote_sha256": f.get("quote_sha256"), "outcome": outcome,
          "element": element, "reason": public_reason, "by": by, "ruling": ruling,
          **({"reason_for_reader": _public(reason_for_reader)} if (reason_for_reader or "").strip() else {}),
+         **({"model_verdict": model_verdict} if model_verdict else {}),
          "origins": f.get("origins") or [f.get("origin")], "on_page": on_page, "after": after,
          "decided_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     doc = load(case, raw=True)

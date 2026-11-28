@@ -291,13 +291,14 @@
    "element": "",
    "reason": "over the declarations budget (10)",
    "by": "code (lean: past the declarations budget; Not Ready)",
-   "ruling": null,
+   "ruling": "bbf0d6b6d311bc24",
    "origins": [
     "S005-34"
    ],
    "on_page": null,
    "after": null,
-   "decided_at": "2026-11-27T13:33:11+00:00"
+   "decided_at": "2026-11-27T13:33:11+00:00",
+   "model_verdict": "out_of_scope"
   },
   {
    "key": "S007@4687-4768",
@@ -312,13 +313,14 @@
    "element": "",
    "reason": "over the declarations budget (10)",
    "by": "code (lean: past the declarations budget; Not Ready)",
-   "ruling": null,
+   "ruling": "da2da8e35802b56e",
    "origins": [
     "S007-37"
    ],
    "on_page": null,
    "after": null,
-   "decided_at": "2026-11-27T13:33:19+00:00"
+   "decided_at": "2026-11-27T13:33:19+00:00",
+   "model_verdict": "not_material"
   },
   {
    "key": "S007@5641-5929",
@@ -333,13 +335,14 @@
    "element": "",
    "reason": "over the declarations budget (10)",
    "by": "code (lean: past the declarations budget; Not Ready)",
-   "ruling": null,
+   "ruling": "02eedfcc0f8937e4",
    "origins": [
     "S007-36"
    ],
    "on_page": null,
    "after": null,
-   "decided_at": "2026-11-27T13:33:25+00:00"
+   "decided_at": "2026-11-27T13:33:25+00:00",
+   "model_verdict": "out_of_scope"
   },
   {
    "key": "S007@33035-33147",
@@ -354,13 +357,14 @@
    "element": "",
    "reason": "over the declarations budget (10)",
    "by": "code (lean: past the declarations budget; Not Ready)",
-   "ruling": null,
+   "ruling": "f1028a12286f855e",
    "origins": [
     "S007-38"
    ],
    "on_page": null,
    "after": null,
-   "decided_at": "2026-11-27T13:33:28+00:00"
+   "decided_at": "2026-11-27T13:33:28+00:00",
+   "model_verdict": "out_of_scope"
   }
  ]
 }

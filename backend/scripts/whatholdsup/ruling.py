@@ -1355,7 +1355,8 @@ def lean_withdraw(case: Path, f: dict, held: dict, why: str, page_sentences: lis
     return dict(e, withdrawn=s)
 
 
-def lean_no_place(case: Path, f: dict, held: dict, why: str, outcome: str | None = None) -> dict:
+def lean_no_place(case: Path, f: dict, held: dict, why: str, outcome: str | None = None,
+                  ruling: str | None = None, model_verdict: str | None = None) -> dict:
     """Lean WHU (process doc §4.6.1, the ruling paths; advisor, 2026-11-05,
     option 2): an ADD with no place on the page is recorded NOT_ADDED_NO_PLACE,
     which the readers' list shows as code's "Not added ... (no place on the
@@ -1374,7 +1375,9 @@ def lean_no_place(case: Path, f: dict, held: dict, why: str, outcome: str | None
           O.NOT_ADDED_NOT_ONE: NOT_ONE_BY, O.DECLARED_UNRULED: UNRULED_BY,
           O.OVER_DECLARATIONS: OVER_DECLARATIONS_BY, O.WITHDRAWN: WITHDRAWN_BY,
           O.REFUSED_LICENCE: REFUSED_LICENCE_BY}.get(outcome, NO_PLACE_BY)
-    O.record(case, f, held_text=held, outcome=outcome, reason=why, by=by)
+    # Advisor's ruling on the second-read count (2026-11-28): a row code records after the model ruled (past the
+    # declarations budget) keeps the model's ruling -- its id and its verdict -- on the row.
+    O.record(case, f, held_text=held, outcome=outcome, reason=why, by=by, ruling=ruling, model_verdict=model_verdict)
     print("  lean: %s (%s) -- listed for readers as Not added" % (why[:60], ", ".join(f.get("origins") or [])))
     return {"outcome": outcome, "origins": f.get("origins"), "why": why}
 
@@ -1490,7 +1493,7 @@ def rule_omissions(slug: str, call, *, P=None, rows: dict | None = None, held: d
         done.append(dict({"outcome": outcome, "origins": f.get("origins") or [f.get("origin")],
                           "source": f.get("source")}, **extra))
 
-    def to_person(f: dict, why: str) -> None:
+    def to_person(f: dict, why: str, ruling: str | None = None, verdict: str | None = None) -> None:
         if LEAN and why.startswith(NO_PLACE_WHY):
             done.append(lean_no_place(case, f, held, why))
             return
@@ -1504,7 +1507,7 @@ def rule_omissions(slug: str, call, *, P=None, rows: dict | None = None, held: d
             return
         if LEAN and why.startswith(DECL_BUDGET_WHY):
             # ruling 4 on P171-P176: past the declarations budget the page is Not Ready (an honest stop)
-            done.append(lean_no_place(case, f, held, why, O.OVER_DECLARATIONS))
+            done.append(lean_no_place(case, f, held, why, O.OVER_DECLARATIONS, ruling=ruling, model_verdict=verdict))
             return
         if LEAN and why.startswith(UNUSABLE_WHY):
             # ruling 4 on P171-P176: the finding goes onto the readers' list as declared, counted
@@ -1557,7 +1560,7 @@ def rule_omissions(slug: str, call, *, P=None, rows: dict | None = None, held: d
             if not ok and LEAN:
                 # ruling 4 on P171-P176: the declaration stands with no element and counts against the budget
                 if over_decl(f, "out_of_scope"):
-                    to_person(f, "%s (%d)" % (DECL_BUDGET_WHY, O.declaration_budget(n_body)))
+                    to_person(f, "%s (%d)" % (DECL_BUDGET_WHY, O.declaration_budget(n_body)), rid, "out_of_scope")
                     continue
                 counts["DECLARED"] += 1
                 O.record(case, f, held_text=held, outcome=O.OUT_OF_SCOPE, by=SCOPE_REFUSED_BY, ruling=rid,
@@ -1570,7 +1573,7 @@ def rule_omissions(slug: str, call, *, P=None, rows: dict | None = None, held: d
                 to_person(f, "OUT_OF_SCOPE refused by code: %s" % why)
                 continue
             if over_decl(f, "out_of_scope", got["scope_element"]):
-                to_person(f, "%s (%d)" % (DECL_BUDGET_WHY, O.declaration_budget(n_body)))
+                to_person(f, "%s (%d)" % (DECL_BUDGET_WHY, O.declaration_budget(n_body)), rid, "out_of_scope")
                 continue
             counts["DECLARED"] += 1
             O.record(case, f, held_text=held, outcome=O.OUT_OF_SCOPE, reason=got["reason"], by=BY,
@@ -1585,7 +1588,7 @@ def rule_omissions(slug: str, call, *, P=None, rows: dict | None = None, held: d
                 to_person(f, SERIOUS_WHY)
                 continue
             if over_decl(f, "not_material"):
-                to_person(f, "%s (%d)" % (DECL_BUDGET_WHY, O.declaration_budget(n_body)))
+                to_person(f, "%s (%d)" % (DECL_BUDGET_WHY, O.declaration_budget(n_body)), rid, "not_material")
                 continue
             counts["DECLARED"] += 1
             O.record(case, f, held_text=held, outcome=O.NOT_MATERIAL, reason=got["reason"],
