@@ -140,3 +140,9 @@ issues/WHU-OT1-*/rulings/overstatement.jsonl
 issues/WHU-OT1-*/rulings/premise_checks.jsonl
 issues/WHU-OT1-*/rulings/lean_removed.jsonl
 issues/WHU-OT1-*/orchestrator/applied.jsonl
+# Source text in every case folder (advisor's ruling 4 on P223-P229): binding spans, the rulings' inputs and the
+# advocate's briefs. Untracked 2026-11-28 (git rm --cached; history kept; copies in the private archive); the
+# pre-commit hook refuses them.
+issues/*/bindings.json
+issues/*/rulings/rulings.jsonl
+issues/*/advocate/

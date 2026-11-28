@@ -25,8 +25,11 @@ ROOT=$(git rev-parse --show-toplevel)
 # PRIVATE RECORDS NEVER ENTER THE REPOSITORY (advisor's ruling 5 on the P187 fork, 2026-11-27). The repository is
 # public. rulings/omissions.jsonl holds source quotations and audit retrieval.jsonl files are private run records;
 # a commit that adds or changes either is refused, whatever else it touches. Removing one (git rm --cached) is allowed.
+# Advisor's ruling 4 on P223-P229 (2026-11-28): a case's bindings.json (binding spans), rulings/rulings.jsonl (the
+# rulings' inputs, whole assessment statements) and advocate/ files (briefs quoting sources) hold source text too:
+# refused the same way, and untracked from every case folder (history kept).
 PRIVATE=$(git diff --cached --name-only --diff-filter=ACMR \
-          | grep -E '(^|/)rulings/omissions\.jsonl$|(^|/)retrieval\.jsonl$' || true)
+          | grep -E '(^|/)rulings/omissions\.jsonl$|(^|/)retrieval\.jsonl$|^issues/[^/]+/bindings\.json$|^issues/[^/]+/rulings/rulings\.jsonl$|^issues/[^/]+/advocate/' || true)
 if [ -n "$PRIVATE" ]; then
     echo
     echo "COMMIT REFUSED — a private record is staged (source quotations or audit retrieval):"

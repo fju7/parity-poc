@@ -31,7 +31,9 @@ def _commit(tmp_path, env, rel, text="x\n"):
     return subprocess.run(["git", "commit", "-q", "-m", "m"], cwd=tmp_path, env=env, capture_output=True, text=True)
 
 
-@pytest.mark.parametrize("rel", ["issues/WHU-X/rulings/omissions.jsonl", "issues/WHU-X/audit/20261127T000000Z/retrieval.jsonl"])
+@pytest.mark.parametrize("rel", ["issues/WHU-X/rulings/omissions.jsonl", "issues/WHU-X/audit/20261127T000000Z/retrieval.jsonl",
+                                 "issues/WHU-X/bindings.json", "issues/WHU-X/rulings/rulings.jsonl",
+                                 "issues/WHU-X/advocate/2026-11-28-briefs.json"])
 def test_a_private_record_is_refused(tmp_path, rel):
     env = _repo(tmp_path)
     r = _commit(tmp_path, env, rel)
@@ -65,3 +67,18 @@ def test_a_new_audit_retrieval_record_is_ignored_so_the_orchestrators_commit_ski
     r = subprocess.run(["git", "check-ignore", "-q", "issues/WHU-X/audit/20261127T000000Z/retrieval.jsonl"],
                        cwd=ROOT)
     assert r.returncode == 0
+
+
+def test_source_text_records_are_ignored_and_none_is_tracked():
+    """Ruling 4 on P223-P229: bindings.json, rulings/rulings.jsonl and advocate/ files are out of the index."""
+    gi = (ROOT / ".gitignore").read_text()
+    for pat in ("issues/*/bindings.json", "issues/*/rulings/rulings.jsonl", "issues/*/advocate/"):
+        assert pat in gi
+    out = subprocess.run(["git", "ls-files", "issues/*/bindings.json", "issues/*/rulings/rulings.jsonl",
+                          "issues/*/advocate/*"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert out == []
+
+
+def test_advocate_reasks_are_not_refused(tmp_path):
+    env = _repo(tmp_path)
+    assert _commit(tmp_path, env, "issues/WHU-X/rulings/advocate_reasks.jsonl").returncode == 0
