@@ -1,0 +1,22 @@
+{
+ "built_at": "2026-11-28T14:19:52+00:00",
+ "outcome": "belief_holds_up",
+ "by": "code (belief_page.build; Fred's decision of 2026-11-28, relayed)",
+ "from_page_sha256": "a74b50a30f10d99777d5fa8ef77b5e0438987b9aeeae13bf6a5a008c9315b1ca",
+ "components": {
+  "1": {
+   "spans": [],
+   "sentences": []
+  },
+  "2": {
+   "spans": [],
+   "sentences": []
+  },
+  "3": {
+   "spans": [],
+   "sentences": []
+  }
+ },
+ "kept": [],
+ "dropped": 84
+}

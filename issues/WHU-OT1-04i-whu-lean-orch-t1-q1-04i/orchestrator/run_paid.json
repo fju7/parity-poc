@@ -1514,6 +1514,43 @@
     "STOP changed sentences reviewed the page has changed since the last review of what changed, and nothing has read the new text. It costs about three cents: changecheck.py whu-lean-orch-t1-q1-04i --page <page> --before <rev>",
     "STOP premise survived the kill condition was met: No material gap is shown. Novel removal is negligible and costly (S005), countries plan land-based rather than novel scale-up (S003), and mid-century volumes require sustained growth from near zero (S004). The passages do not quantify the forestry share of current removal, and S005 notes DACCS costs"
    ]
+  },
+  {
+   "at": "2026-11-28T14:27:53+00:00",
+   "label": "re-derived after the run: belief-holds-up page built by code (P231) from the run's records; no model call",
+   "kind": "belief-holds-up page",
+   "model_calls": 0,
+   "page_before": {
+    "page": "a74b50a30f10d99777d5fa8ef77b5e0438987b9aeeae13bf6a5a008c9315b1ca",
+    "page_json": "c47691890261eab422d8bea58870c8ab259e45b11a08c3475f22a7aa17134e6a"
+   },
+   "page_after": {
+    "page": "a74b50a30f10d99777d5fa8ef77b5e0438987b9aeeae13bf6a5a008c9315b1ca",
+    "page_json": "c47691890261eab422d8bea58870c8ab259e45b11a08c3475f22a7aa17134e6a"
+   },
+   "outcome": "Not Ready",
+   "stops": [
+    "STOP audit complete 24 sentence(s) have no audit verdict on their current wording (e.g. 'This belief holds up'). Apply the rulings and re-run the audit.",
+    "STOP kill condition's evidence recorded and verified killed: the kill note names S003, S004 with no recorded, verified span",
+    "STOP belief holds up: every component stated by a checked sentence the kill evidence is not fully recorded and verified: the kill note names S003, S004 with no recorded, verified span; 3 of 3 belief component(s) matched by no bound, overstatement-checked sentence (1: \"Removing CO2 from the air can't replace cutting emissions.\", 2: 'Today almost all removal comes from trees and forests, and m', 3: \"To reach net zero we'll still need a lot more removal later \"); 3 of them with no recorded span for the component",
+    "STOP records match the orchestrator's chain 9 record(s) differ from the chain: created belief_page.json; created draft/premise_page/DO-NOT-PUBLISH.md; created draft/premise_page/page.json; created draft/premise_page/premise_page.json",
+    "STOP overstatement check complete 19 bound sentence(s) on the page have no verdict for their current text and passage; 0 judged to overstate their passage are still on the page: 'Not added: “B.7.2 The higher the magnitude and the longer the duration of overshoot, the more ecosys'",
+    "STOP changed sentences reviewed the page has changed since the last review of what changed, and nothing has read the new text. It costs about three cents: changecheck.py whu-lean-orch-t1-q1-04i --page <page> --before <rev>"
+   ],
+   "premise_page": {
+    "components": 3,
+    "matched": [],
+    "unmatched": [
+     1,
+     2,
+     3
+    ],
+    "kept": 0,
+    "dropped": 84,
+    "quotations_matched": 29,
+    "quotations_unmatched": 0,
+    "page_sha256": "6143b3f714c62cf262ee21a40fd2d87315f76c891b8dbe2017e3c2b460d24f24"
+   }
   }
  ]
 }

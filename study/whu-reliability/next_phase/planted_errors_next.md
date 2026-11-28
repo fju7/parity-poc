@@ -27,3 +27,11 @@ made for this test until the advisor approves its design.
    cause is reasoning billed as output that the client never sees; the raw blocks are not stored, so it is not
    confirmed. The test should measure, per call site, whether these calls catch planted defects at a different rate
    with reasoning on and off, and what each costs. Nothing is changed until it has.
+
+## Also on the next-phase list (not started)
+
+- **A public study repo, then this repo private** (Fred's decision of 2026-11-28 08:57 ET, relayed by the advisor;
+  deviations.md): "Set up a public study repo containing only the frozen study materials, with no source text, then
+  make fju7/parity-poc private. Before switching, confirm Vercel and Render deploy from the private repo." Until then
+  fju7/parity-poc stays public; history is not rewritten; the untracking of source-text records (ruling 4 on
+  P223-P229) applies now.
