@@ -39,7 +39,7 @@ sys.path.insert(0, str(HERE.parents[1] / "scripts"))           # judge_m1.py
 PRIVATE = Path.home() / "Projects" / "whu-study-private" / "planted"
 RUN = PRIVATE / "run"
 PY = str(ROOT / "backend" / "venv" / "bin" / "python3")
-RUN_CAP = 70.71
+RUN_CAP = 79.46                # the needed cap on the re-frozen items (advisor's ruling A on the freeze fork)
 SEED = int("73770f2", 16)
 CLAUDE = "claude-opus-5-5"
 MAX_OUT = 8000

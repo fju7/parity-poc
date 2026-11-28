@@ -22,9 +22,10 @@ PRIVATE = Path.home() / "Projects" / "whu-study-private" / "planted"
 RECORD = HERE / "FREEZE.json"
 COMMITTED = ("planted_errors_design.md", "planted_errors_addendum.md", "planted/score.py", "planted/prompts.py", "planted/run.py",
              "planted/copies.py", "planted/reviewer_input.py", "planted/plant_easy.py", "planted/bundle.py",
-             "planted/key_check.py", "planted/second_read.py", "planted/estimate_final.py", "planted/freeze.py")
+             "planted/key_check.py", "planted/second_read.py", "planted/estimate_final.py", "planted/fake_registry_check.py",
+             "planted/freeze.py")
 PRIVATE_FILES = ("kept_items.jsonl", "copies.json", "subsets.json", "reviewer_inputs.json", "keycheck.jsonl",
-                 "second_read_inputs.json")
+                 "second_read_inputs.json", "fake_registry_check.jsonl")
 
 
 def sha(p: Path) -> str:
@@ -41,7 +42,11 @@ def current() -> dict:
 
 
 def write() -> int:
-    rec = dict(current(), written_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    prev = []
+    if RECORD.exists():                       # every earlier freeze is kept in the record: re-freezes are visible
+        old = json.loads(RECORD.read_text(encoding="utf-8"))
+        prev = list(old.get("previous") or []) + [{"sha256": sha(RECORD), "written_at": old.get("written_at")}]
+    rec = dict(current(), previous=prev, written_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                what=("sha256 of every frozen file of the planted-errors test; run.py refuses any paid call on a "
                      "mismatch. The private files are not in the repo; only their hashes are."))
     RECORD.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")

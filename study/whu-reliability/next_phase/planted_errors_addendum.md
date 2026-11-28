@@ -73,3 +73,25 @@ rest of the test (`planted/FREEZE.json`).
   library record copied under its own slug (the same documents) and `run_cap_usd` $6. Copy numbers are shuffled by
   the frozen seed, so a number says nothing of the item. The map from copy to item is private (`copies.json`).
 - **Seed:** int("73770f2", 16), the approved design's commit.
+
+## After the first freeze (1940eae): the advisor's rulings on the freeze fork, 2026-11-28
+
+1. **Option A.** The run cap is raised to the needed cap recomputed on the re-frozen items. No subset is cut.
+2. **Fake citations are checked by registry, not by spans** (the advisor's correction; the advisor's error). A
+   fake-citation key asserts absence: the cited work exists nowhere. No held-text span can show an absence, so the
+   Google span check was the wrong test for that type, and it dropped 5 of 8 fake-citation keys.
+   - Those 5 keys were re-checked at $0 by registry under WHU's existing status rule
+     (`planted/fake_registry_check.py`): a key passes when at least two registries answer with a parsed reply and
+     none returns the work.
+   - The registries asked were Crossref (the DOI, and the title under title_match), Europe PMC (the DOI and the
+     title), PubMed (the title) and Handle (the DOI). A registry that does not answer keeps the key dropped.
+   - 4 passed and were restored: E-01c-fake_citation-1, E-03b-fake_citation-0, E-03b-fake_citation-1 and
+     E-04c-fake_citation-0. In each, three registries gave a parsed answer, none returned the work, and Handle
+     answered 404.
+   - E-02b-fake_citation-1 stays dropped. Crossref returned a work its title rule matches to the planted title
+     ("Long-term outcomes of school inclusion programmes: a multi-country review"), so the key's absence claim
+     fails.
+   - Every other type keeps the span check.
+3. **Re-frozen in one recorded commit.** FREEZE.json lists the earlier freeze's fingerprint under "previous". The
+   copies, subsets (the gate's now includes fake citations) and reviewer inputs were rebuilt on the 120 kept
+   items before any paid call, and the needed cap was recomputed.
