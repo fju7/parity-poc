@@ -53,11 +53,40 @@ def main(argv=None) -> int:
         return 2
     slug, label = a[0], a[a.index("--label") + 1]
     premise = "--premise-page" in a
+    if premise:
+        import premise_page as PP
+        print("rederive: %s" % PP.WITHHELD, file=sys.stderr)       # ruling 1 on P223-P229
+        return 2
+    belief = "--belief-page" in a
     import orchestrator as O
     ctx = O.Ctx(slug, "rederive")
     before = {"page": _sha(ctx.page), "page_json": _sha(ctx.page_json)}
     n0 = _lines(LEDGER)
-    if premise:
+    if belief:
+        # The belief-holds-up page (belief_page.py): built in place from a backup and put back after the check, as
+        # the premise page was; kept under draft/belief_page/, never as the case's page.
+        import shutil
+        import tempfile
+        import belief_page as BP
+        keep = Path(tempfile.mkdtemp(prefix="whu-belief-"))
+        shutil.copytree(ctx.case, keep / "case")
+        try:
+            built = BP.build(ctx)
+            got = check(slug)
+            out = keep / "belief_page"
+            out.mkdir()
+            for f in (ctx.page, ctx.page_json, ctx.case / BP.RECORD):
+                shutil.copy2(f, out / f.name)
+        finally:
+            shutil.rmtree(ctx.case)
+            shutil.copytree(keep / "case", ctx.case)
+        dest = ctx.case / "draft" / "belief_page"
+        dest.mkdir(exist_ok=True)
+        for f in (keep / "belief_page").iterdir():
+            shutil.copy2(f, dest / f.name)
+        built["page_sha256"] = _sha(dest / ctx.page.name)
+        shutil.rmtree(keep)
+    elif premise:
         # Built in place from a backup and put back after the check: the case keeps its full page, and the premise
         # page, its page.json and its record are kept under draft/premise_page/ (never as the case's page).
         import shutil
@@ -90,7 +119,7 @@ def main(argv=None) -> int:
         print("rederive: the spend ledger changed during a code-only re-derivation", file=sys.stderr)
         return 1
     rec = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "label": label,
-           "kind": "premise page" if premise else "page", "model_calls": 0,
+           "kind": "belief-holds-up page" if belief else ("premise page" if premise else "page"), "model_calls": 0,
            "page_before": before, "page_after": {"page": _sha(ctx.page), "page_json": _sha(ctx.page_json)},
            "outcome": got["outcome"], "stops": got["stops"]}
     if built:

@@ -51,6 +51,9 @@ LEADS = ("This question rested on a premise: ", "The belief we recorded: “", C
 EVIDENCE_FIELDS = (("kill_condition_tested", "the kill condition's evidence"),
                    ("what_the_sources_show", "what the sources show"),
                    ("direction", "the direction's evidence"))
+WITHHELD = ("DO NOT PUBLISH: the premise page type is withdrawn (advisor's ruling 1 on P223-P229, 2026-11-28): when a "
+            "kill condition like 04i's is met, the recorded belief MATCHES the evidence, and 'does not support this "
+            "premise' would read as the belief being unsupported; no replacement page type until Fred decides")
 HEADINGS = ("The premise", "What the sources we hold show instead", "What we conclude")
 ANSWER_SECTIONS = ("answer", "findings", "verdict")
 
@@ -88,11 +91,16 @@ def premise_sentences(premise: dict) -> list[dict]:
 
 
 def evidence_spans(premise: dict) -> list[dict]:
+    """Each premise-reading evidence span; for the kill condition, EVERY recorded span (kill_evidence.spans_of;
+    ruling 2 on P223-P229)."""
+    import kill_evidence as KE
     out = []
     for field, what in EVIDENCE_FIELDS:
-        ev = ((premise or {}).get(field) or {}).get("evidence") or {}
-        if ev.get("source") and ev.get("offsets"):
-            out.append({"field": field, "what": what, "source": ev["source"], "at": list(ev["offsets"])})
+        block = (premise or {}).get(field) or {}
+        evs = KE.spans_of(block) if field == "kill_condition_tested" else [block.get("evidence") or {}]
+        for ev in evs:
+            if ev.get("source") and ev.get("offsets"):
+                out.append({"field": field, "what": what, "source": ev["source"], "at": list(ev["offsets"])})
     return out
 
 
@@ -140,6 +148,8 @@ def build(ctx) -> dict:
     from orch.page import Page, fingerprint, norm
     import orchestrator as O
     case, slug = ctx.case, ctx.slug
+    if not getattr(ctx, "allow_withdrawn_premise_page", False):
+        raise SystemExit("premise_page: %s" % WITHHELD)
     premise = PM.load(slug) or {}
     if not killed(premise):
         raise SystemExit("premise_page: the kill condition was not met; this is not a premise page")
@@ -245,10 +255,13 @@ def preflight_rows(slug: str, page_sentences: list[str] | None = None) -> list[t
         if good:
             shown += 1
         elif sp["field"] == "kill_condition_tested":
-            bad.append("the kill condition's evidence (%s@%d-%d) is stated by no sentence on the page that is bound "
+            bad.append("a kill condition's evidence span (%s@%d-%d) is stated by no sentence on the page that is bound "
                        "to it and passed the overstatement check%s"
                        % (sp["source"], sp["at"][0], sp["at"][1],
                           " (%d bound, none with a passing overstatement record)" % len(st) if st else ""))
+    # Ruling 1 on P223-P229: this page type misreads a belief that holds up ("does not support this premise" reads
+    # as the belief being unsupported). It is never published: the row STOPs on every premise page, whatever else.
+    bad.insert(0, WITHHELD)
     if bad:
         return [(ROW, BAD, "; ".join(bad))]
     return [(ROW, OK, "the kill condition was met; %d of %d evidence span(s) stated by bound sentences that passed "

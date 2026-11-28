@@ -89,7 +89,9 @@ LEADS = ("The question is: “", "We hold the full text of ", "We hold the abstr
          "We could not verify where this belief is published.",
          # the premise page (premise_page.LEADS; Fred's decision of 2026-11-28, relayed)
          "This question rested on a premise: ", "The belief we recorded: “",
-         "The evidence we hold does not support this premise.")
+         "The evidence we hold does not support this premise.",
+         # the belief-holds-up page (belief_page.LEADS; Fred's decision of 2026-11-28 08:56 ET, relayed)
+         "The evidence we hold agrees with this belief.", "Belief component ")
 HAND_WRITTEN = "lean: hand-written protected sentence; replace it with the generated one"
 
 
@@ -141,7 +143,7 @@ def found_label(sources: list[dict], title: str | None, sid: str | None = None) 
 def generate(issue: dict, sources: list[dict], search: dict | None = None,
              declared: list[dict] | None = None, measured: dict | None = None,
              editions: list[dict] | None = None, not_of_a_type: list[dict] | None = None,
-             premise: dict | None = None, premise_page: bool = False) -> list[dict]:
+             premise: dict | None = None, premise_page: bool = False, belief_page: bool = False) -> list[dict]:
     """[{kind, source, field, sentence}] in page order: the question, then each
     source's held state, sections read and not read, then what we searched and
     did not search (SEARCH), then the newer-edition lines (EDITIONS, rule 3b),
@@ -162,6 +164,10 @@ def generate(issue: dict, sources: list[dict], search: dict | None = None,
         # Fred's decision of 2026-11-28 (relayed): a premise page's premise block and conclusion, from premise.json
         import premise_page as PP
         out.extend(PP.premise_sentences(premise or {}))
+    if belief_page:
+        # Fred's decision of 2026-11-28 08:56 ET (relayed): the belief-holds-up page's own sentences, from premise.json
+        import belief_page as BP
+        out.extend(BP.generated(premise or {}))
     for s in sources:
         sid, acc = s.get("id"), s.get("access") or {}
         if sid and acc.get("not_held"):
@@ -244,7 +250,13 @@ def load(slug: str) -> tuple:
         premise = {}
     import premise_page as PP
     return (issue, srcs, doc.get("search") or {}, declared_of(slug), measured_of(slug, srcs),
-            LE.lines(case), doc.get("not_of_a_type") or [], premise, PP.marked(case) is not None)
+            LE.lines(case), doc.get("not_of_a_type") or [], premise, PP.marked(case) is not None,
+            _belief_marked(case))
+
+
+def _belief_marked(case) -> bool:
+    import belief_page as BP
+    return BP.marked(case) is not None
 
 
 def measured_of(slug: str, sources: list[dict]) -> dict:

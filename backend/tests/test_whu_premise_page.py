@@ -1,4 +1,6 @@
-"""The premise page (Fred's decision of 2026-11-28, relayed; premise_page.py). Offline: no model call."""
+"""The premise page (Fred's decision of 2026-11-28, relayed; premise_page.py), WITHDRAWN by the advisor's ruling 1 on
+P223-P229: its wording misreads a belief that holds up, so the row STOPs on every premise page and nothing builds one.
+Offline: no model call."""
 from __future__ import annotations
 
 import json
@@ -58,10 +60,19 @@ def test_the_premise_blocks_never_leak_into_the_limits_block():
     assert "PP.LEADS" in body
 
 
-def test_premise_survived_passes_only_on_a_premise_page():
+def test_premise_survived_stays_a_stop():
     src = (W / "premise.py").read_text(encoding="utf-8")
     i = src.index('if tested and t.get("result") == "killed":')
-    assert "PP.marked(case_dir(slug)) is not None" in src[i:i + 400]
+    w = src[i:i + 900]
+    assert "premise_page" not in w and '("premise survived", lvl,' in w      # only a belief page passes it
+
+
+def test_nothing_builds_a_premise_page():
+    from types import SimpleNamespace
+    with pytest.raises(SystemExit, match="DO NOT PUBLISH"):
+        PP.build(SimpleNamespace(case=Path("."), slug="whu-x"))
+    from orch import rederive
+    assert rederive.main(["whu-x", "--label", "x", "--premise-page"]) == 2
 
 
 @pytest.fixture
@@ -92,10 +103,10 @@ def case(tmp_path, monkeypatch):
     return c, page
 
 
-def test_a_premise_page_whose_evidence_is_stated_and_checked_passes(case):
+def test_a_premise_page_whose_evidence_is_stated_and_checked_still_stops(case):
     c, page = case
     (row,) = PP.preflight_rows("whu-x", page)
-    assert row[1] == PP.OK, row
+    assert row[1] == PP.BAD and row[2] == PP.WITHHELD, row          # withheld, and nothing else wrong
 
 
 def test_an_overstated_evidence_sentence_stops_it(case):
@@ -142,3 +153,13 @@ def test_not_killed_means_no_premise_page(case, monkeypatch):
                                                                                       "by": "x"}))
     (row,) = PP.preflight_rows("whu-x", page)
     assert row[1] == PP.BAD and "cannot be a premise page" in row[2]
+
+
+def test_every_recorded_kill_span_must_be_stated(case, monkeypatch):
+    import premise as PM
+    c, page = case
+    two = dict(PREMISE, kill_condition_tested=dict(PREMISE["kill_condition_tested"], evidence_all=[
+        {"source": "S001", "offsets": EV}, {"source": "S001", "offsets": [0, 6]}]))
+    monkeypatch.setattr(PM, "load", lambda slug: two)
+    (row,) = PP.preflight_rows("whu-x", page)
+    assert "S001@0-6" in row[2] and "stated by no sentence" in row[2]

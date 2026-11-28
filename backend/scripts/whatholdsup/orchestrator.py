@@ -949,7 +949,8 @@ def _generated_blocks(ctx: Ctx) -> tuple[str, str, str]:
     # declaration appears once on the page; before, out-of-scope lines leaked into the limits block too.
     import premise_page as PP
     leads = tuple("<p>" + v for v in sorted(set(C.LEAD.values()))) + ("<p>Already stated",) + \
-        tuple("<p>" + v for v in PP.LEADS)        # the premise page's own blocks (premise_page.build)
+        tuple("<p>" + v for v in PP.LEADS) + \
+        tuple("<p>" + v for v in __import__("belief_page").LEADS)   # the premise / belief pages' own blocks
     rest = [l for l in lines if l not in q and C.HEADING not in l and not l.strip().startswith(leads)]
     readers = C.render(C.declarations(ctx.slug, R.held_texts(ctx.slug)))
     return "\n".join(q), "\n".join(rest), readers

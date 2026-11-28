@@ -168,7 +168,7 @@ def state_of(c: dict, held_text: str, rows: dict, held: dict[str, str], declared
     for k, d in declared.items():
         # Ruling 1 on P222: the judgement's own "not stated" code line is dropped when a P155 unit line inside it
         # already says so (coverage_check.load: one line); that unit line declares it. Code lines only.
-        if d.get("state") in (C.REMOVED, C.PREMISE_STATE) and k.split("@")[0] == c["source"]:
+        if d.get("state") in (C.REMOVED, C.PREMISE_STATE, C.BELIEF_STATE) and k.split("@")[0] == c["source"]:
             a, b = (int(x) for x in k.split("@")[1].split("-"))
             if a < c["at"][1] and c["at"][0] < b:
                 return "declared", d["state"]

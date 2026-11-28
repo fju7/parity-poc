@@ -1886,6 +1886,19 @@ def preflight(slug: str, *, for_email: bool,
         except BaseException as exc:
             out.append(("reading statement matches what the checking stages received", BAD,
                         "did not run: %s: %s" % (type(exc).__name__, exc)))
+        # Ruling 2 on P223-P229: every span the kill decision relies on is recorded and verified. BLOCKED when it
+        # cannot run.
+        try:
+            out.extend(_sibling("kill_evidence").preflight_rows(slug))
+        except BaseException as exc:
+            out.append(("kill condition's evidence recorded and verified", BAD,
+                        "did not run: %s: %s" % (type(exc).__name__, exc)))
+        # Fred's decision of 2026-11-28 08:56 ET (relayed): the belief-holds-up page's row. BLOCKED when it cannot run.
+        try:
+            out.extend(_sibling("belief_page").preflight_rows(slug))
+        except BaseException as exc:
+            out.append(("belief holds up: every component stated by a checked sentence", BAD,
+                        "did not run: %s: %s" % (type(exc).__name__, exc)))
         # Fred's decision of 2026-11-28 (relayed): a premise page's own row. BLOCKED when it cannot run.
         try:
             out.extend(_sibling("premise_page").preflight_rows(slug))

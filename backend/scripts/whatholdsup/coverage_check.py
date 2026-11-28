@@ -89,7 +89,7 @@ LEAD = {"out_of_scope": "Outside this question:", "not_material": "Judged not ma
         "not_added_cap": "Not added:", "not_added_no_place": "Not added:", "not_added_beyond": "Not added:",
         "not_added_over_budget": "Not added:", "not_added_not_one_sentence": "Not added:",
         "not_added_anchor_removed": "Not added:", "not_stated_removed": "Not added:", "declared_unruled": "Not added:",
-        "not_stated_premise_page": "Not added:"}
+        "not_stated_premise_page": "Not added:", "not_stated_belief_page": "Not added:"}
 # Lean WHU (process doc §4.6.1, the ruling paths): code's own line for an ADD with no
 # place on the page; a required page element, and not counted against the budget.
 NO_PLACE = "not_added_no_place"
@@ -119,7 +119,10 @@ UNRULED_TAIL = "(our ruling on it could not be completed)"
 # sentence the premise page leaves off (off_page_by "premise_page:...").
 PREMISE_STATE = "not_stated_premise_page"
 PREMISE_TAIL = "(found in our sources, not stated on this page: a premise page gives no answer to the question)"
-CODE_LINES = {PREMISE_STATE: PREMISE_TAIL, NO_PLACE: NO_PLACE_TAIL, BEYOND: BEYOND_TAIL, OVER_BUDGET: OVER_BUDGET_TAIL, NOT_ONE: NOT_ONE_TAIL,
+# The belief-holds-up page (belief_page.py; Fred's decision of 2026-11-28 08:56 ET, relayed).
+BELIEF_STATE = "not_stated_belief_page"
+BELIEF_TAIL = "(found in our sources, not stated on this page: it states only the evidence on the belief)"
+CODE_LINES = {BELIEF_STATE: BELIEF_TAIL, PREMISE_STATE: PREMISE_TAIL, NO_PLACE: NO_PLACE_TAIL, BEYOND: BEYOND_TAIL, OVER_BUDGET: OVER_BUDGET_TAIL, NOT_ONE: NOT_ONE_TAIL,
               ANCHOR: ANCHOR_TAIL, REMOVED: REMOVED_TAIL, UNRULED: UNRULED_TAIL}
 CAP_REASON = "the page's limit for %s was reached"     # not_added_cap's reader-facing reason
 
@@ -339,7 +342,11 @@ def load(case: Path, raw: bool = False) -> dict:
 
 def _off_state(by: list[str]) -> str:
     """REMOVED, or PREMISE_STATE when every record that took the statement off is the premise page's."""
-    return PREMISE_STATE if by and all(str(b).startswith("premise_page") for b in by) else REMOVED
+    if by and all(str(b).startswith("premise_page") for b in by):
+        return PREMISE_STATE
+    if by and all(str(b).startswith("belief_page") for b in by):
+        return BELIEF_STATE
+    return REMOVED
 
 
 def removed_judgements(case: Path) -> dict:
@@ -884,7 +891,7 @@ def preflight_rows(slug: str, record_rows: list[dict] | None = None, *, rows: di
     none = [u for u in acc if u["state"] == "none"]
     counts = {s: len([u for u in acc if u["state"] == s])
               for s in ("used", "added") + DECLARED + (("already_stated", NO_PLACE, BEYOND, OVER_BUDGET, NOT_ONE, ANCHOR,
-                                                         REMOVED, PREMISE_STATE) if LEAN else ())}
+                                                         REMOVED, PREMISE_STATE, BELIEF_STATE) if LEAN else ())}
     detail = "%d unit(s) in %d relied-on source(s): %s. %s" % (
         len(acc), len({u["source"] for u in acc}),
         ", ".join("%d %s" % (n, s) for s, n in counts.items() if n) or "none accounted", LIMIT)

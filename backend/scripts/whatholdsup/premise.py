@@ -350,10 +350,12 @@ def preflight_rows(slug: str, *, already_published: bool = False) -> list[tuple[
                  "%s — tested by %s on %s" % (t.get("result"), t.get("by"), t.get("on"))
                  if tested else "nobody went looking for the fact that would have killed this"))
     if tested and t.get("result") == "killed":
-        import premise_page as PP
-        if PP.marked(case_dir(slug)) is not None:
-            # Fred's decision of 2026-11-28 (relayed): the outcome is a premise page, checked by its own row
-            rows.append(("premise survived", OK, "the kill condition was met; this is a premise page (%s)" % PP.ROW))
+        # The premise page of P227 is withdrawn (advisor's ruling 1 on P223-P229): a met kill condition stays a STOP,
+        # except on a belief-holds-up page (Fred's decision of 2026-11-28 08:56 ET, relayed), whose own row decides.
+        import belief_page as BP
+        if BP.marked(case_dir(slug)) is not None and BP.agrees(d):
+            rows.append(("premise survived", OK, "the evidence agrees with the recorded belief; this is a "
+                         "belief-holds-up page (%s)" % BP.ROW))
         else:
             rows.append(("premise survived", lvl,
                          "the kill condition was met: %s" % (t.get("note") or "no note")))

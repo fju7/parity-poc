@@ -843,7 +843,11 @@ def match_held(slug: str, page: Path) -> dict:
     beliefs = set()
     try:
         import premise_page as _PP
-        if _PP.marked(case_dir(slug)) is not None:
+        import belief_page as _BP
+        if _BP.marked(case_dir(slug)) is not None:
+            import premise as _PM
+            beliefs = {norm(c) for c in _BP.components(_PM.load(slug) or {})}
+        elif _PP.marked(case_dir(slug)) is not None:
             # A PREMISE PAGE quotes the belief recorded before reading (premise_page.BELIEF_FRAME, from premise.json):
             # the page's own record, not a quotation from a source; on exact equality with a belief sentence only.
             import premise as _PM

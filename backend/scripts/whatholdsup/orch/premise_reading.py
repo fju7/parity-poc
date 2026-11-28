@@ -82,14 +82,17 @@ copied character for character (at most 300 characters), with the id of the sour
 1. DIRECTION: does the evidence CONFIRM the belief, CORRECT it (it is wrong), or NARROW it (true only in part, or only
    for some programmes, people or outcomes)?
 2. KILL CONDITION: was the kill condition met? "killed" if the passages show it, "narrowed" if they show it in part,
-   "survived" if they show the opposite.
+   "survived" if they show the opposite. Quote one passage for EVERY source your decision relies on, and name no
+   source in the note that has no quote here. For each quotation, copy exactly the sentence of the BELIEF it bears
+   on ("component"); give at least one quotation for each belief sentence the passages speak to.
 
 Reply with ONE JSON object and nothing else:
 {{"sources_show": "<one sentence>", "sources_show_quote": {{"source": "<id>", "quote": "<verbatim>"}},
  "direction": "confirms" | "corrects" | "narrows", "direction_quote": {{"source": "<id>", "quote": "<verbatim>"}},
  "direction_why": "<one sentence>",
- "kill_result": "survived" | "narrowed" | "killed", "kill_quote": {{"source": "<id>", "quote": "<verbatim>"}},
- "kill_note": "<one sentence>"}}
+ "kill_result": "survived" | "narrowed" | "killed",
+ "kill_quotes": [{{"source": "<id>", "quote": "<verbatim>", "component": "<the belief sentence, copied exactly>"}}, ...],
+ "kill_note": "<one sentence; it names only sources quoted in kill_quotes>"}}
 
 BELIEF:
 {belief}
@@ -373,6 +376,42 @@ def _verified(quote: dict, held: dict) -> dict | None:
             "span_sha256": hashlib.sha256(span.encode("utf-8")).hexdigest()}
 
 
+SOURCE_ID = re.compile(r"\bS\d{3}\b")
+
+
+def kill_spans(r: dict, held: dict) -> tuple[list[dict] | None, str]:
+    """(every verified kill span, "") or (None, why). Advisor's ruling 2 on P223-P229: the kill test records EVERY
+    span its decision relies on, each verified verbatim in its source's held text; the note may name no source that
+    has no recorded, verified span. A recorded reply with the old single "kill_quote" is read as a list of one."""
+    qs = r.get("kill_quotes")
+    if qs is None and r.get("kill_quote") is not None:
+        qs = [r.get("kill_quote")]
+    if not isinstance(qs, list) or not qs:
+        return None, "no kill quotation"
+    spans = [_verified(q, held) for q in qs]
+    if not all(spans):
+        return None, "%d of %d kill quotation(s) not verbatim in the held text" % (spans.count(None), len(spans))
+    named = set(SOURCE_ID.findall(str(r.get("kill_note") or "")))
+    bare = sorted(named - {x["source"] for x in spans})
+    if bare:
+        return None, "the kill note names %s with no recorded, verified span" % ", ".join(bare)
+    return spans, ""
+
+
+def components_of(r: dict, spans: list[dict], belief: str) -> list[dict]:
+    """[{component, spans}] -- which belief sentence each verified kill span bears on, as the reply names it; a
+    component that is not exactly a sentence of the recorded belief is dropped (code never guesses a mapping)."""
+    import source_ledger as ledger
+    sents = [" ".join(s.split()) for s in ledger.sentences(" ".join(belief.split())) if s.strip()]
+    qs = r.get("kill_quotes") if isinstance(r.get("kill_quotes"), list) else []
+    out: dict[str, list] = {}
+    for q, sp in zip(qs, spans):
+        c = " ".join(str((q or {}).get("component") or "").split()) if isinstance(q, dict) else ""
+        if c in sents:
+            out.setdefault(c, []).append(sp)
+    return [{"component": c, "spans": v} for c, v in out.items()]
+
+
 def direction_and_kill(case: Path, slug: str, ask, model: str) -> dict:
     """B4. ASK(prompt, max_tokens, role) -> reply text. Writes direction and kill_condition_tested only where the
     quotation is verbatim in the held text of the source named."""
@@ -390,11 +429,13 @@ def direction_and_kill(case: Path, slug: str, ask, model: str) -> dict:
     show = " ".join(str(r.get("sources_show") or "").split())
     sq = _verified(r.get("sources_show_quote"), held) if 20 <= len(show) <= 600 else None
     dq = _verified(r.get("direction_quote"), held) if r.get("direction") in DIRECTIONS else None
-    kq = _verified(r.get("kill_quote"), held) if r.get("kill_result") in KILL_RESULTS else None
+    ks, kwhy = kill_spans(r, held) if r.get("kill_result") in KILL_RESULTS else (None, "no kill result")
+    kq = ks[0] if ks else None
     by = "a model's reading (%s, from held sources), the quotation verified verbatim by code" % model
     _log(case, {"check": "premise-reading", "by": by, "reply": r,
                 "code": {"sources_show_quote_verbatim": bool(sq), "direction_quote_verbatim": bool(dq),
-                         "kill_quote_verbatim": bool(kq)}})
+                         "kill_quote_verbatim": bool(kq), "kill_spans": len(ks or []),
+                         "kill_refused": kwhy or None}})
     if sq:
         # advisor's ruling 1 after the A/B build: "what the sources show", the same model-answers-code-verifies rule
         d["what_the_sources_show"] = {"statement": show, "sources": [sq["source"]], "by": by, "written_at": now(),
@@ -407,6 +448,7 @@ def direction_and_kill(case: Path, slug: str, ask, model: str) -> dict:
     if kq:
         d["kill_condition_tested"] = {"by": by, "on": now()[:10], "result": r["kill_result"],
                                       "note": str(r.get("kill_note") or "")[:300], "evidence": kq,
+                                      "evidence_all": ks, "components": components_of(r, ks, belief),
                                       "_result_values": list(KILL_RESULTS)}
         out["kill"] = r["kill_result"]
     if sq or dq or kq:
