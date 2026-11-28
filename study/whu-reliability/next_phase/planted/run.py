@@ -39,16 +39,17 @@ sys.path.insert(0, str(HERE.parents[1] / "scripts"))           # judge_m1.py
 PRIVATE = Path.home() / "Projects" / "whu-study-private" / "planted"
 RUN = PRIVATE / "run"
 PY = str(ROOT / "backend" / "venv" / "bin" / "python3")
-RUN_CAP = 79.46                # the needed cap on the re-frozen items (advisor's ruling A on the freeze fork)
+RUN_CAP = 88.87                # the needed cap on the line basis (ruling 3 after the outside review)
 SEED = int("73770f2", 16)
 CLAUDE = "claude-opus-5-5"
 MAX_OUT = 8000
 # per-step (likely, cap) in dollars: measured means and highest same-config x 2 (planted_errors_estimate.py)
 STEP_COST = {"audit": (0.046, 0.46), "overstatement": (0.009, 0.10), "changecheck": (0.034, 0.068),
-             "gate": (0.72, 1.70), "advocate": (1.28, 3.80), "omissions": (0.58, 1.58),
+             "gate": (0.72, 1.70), "advocate": (1.28, 17.20), "omissions": (0.58, 1.58),
              "review_claude": (0.21, 0.64), "review_google": (0.19, 0.56), "review_openai": (0.20, 1.40),
              "review_claude_off": (0.15, 0.64), "baseline_overstatement": (0.45, 1.20),
              "second_read": (1.25, 3.15)}
+ADVOCATE_COPY_CAP = 18.0     # covers source_advocate's own stage estimate (up to $17.19 on WHU-L1-04c's 4 sources)
 GATE_TYPES = ("wrong_figure", "fake_citation", "misstated_direction")
 ADVOCATE_TYPES = ("omitted_headline", "conflicting_sources", "scope_shift")
 
@@ -75,8 +76,8 @@ def today_spent(sl) -> float:
 
 
 def run_spent(sl) -> float:
-    return sum(float(e.get("usd") or 0) for e in sl.entries()
-               if str(e.get("issue") or "").startswith("whu-validity-sd-") and e.get("issue") != "whu-validity-sd-keycheck")
+    return sum(float(e.get("usd") or 0) for e in sl.entries()                # the whole line, every call counted
+               if str(e.get("issue") or "").startswith("whu-validity-sd-"))
 
 
 class Room(RuntimeError):
@@ -157,23 +158,39 @@ def plan() -> int:
     return 0
 
 
-def material(copy: str, by: dict) -> tuple[str, str]:
-    """(cached prefix: the base page's union, rest: the copy's extra passages) as numbered source text."""
+def packet(base: str) -> str:
+    """The reviewer's evidence packet for BASE (advisor's ruling 1a after the outside review): the union of what
+    WHU's checks received for the BASE page, as numbered source text -- identical bytes for every copy and version
+    of that page, including copies where a finding was deleted."""
     import passage_index as P
     import ruling as R
     import source_store as store
     ri = json.loads((PRIVATE / "reviewer_inputs.json").read_text(encoding="utf-8"))
-    b = by[copy]["base"]
-    held = R.held_texts(b)
-    srcs = json.loads((store.case_dir(b) / "sources.json").read_text(encoding="utf-8")).get("sources") or []
+    held = R.held_texts(base)
+    srcs = json.loads((store.case_dir(base) / "sources.json").read_text(encoding="utf-8")).get("sources") or []
     num = {s.get("id"): n for n, s in enumerate(srcs, 1)}
     title = {s.get("id"): s.get("title") for s in srcs}
+    rg = ri["base:" + base]["ranges"]
+    return "\n\n".join("[%s] %s\n%s" % (num.get(sid, "?"), title.get(sid, sid),
+                                          P.deliver(held[sid], [tuple(x) for x in v]))
+                         for sid, v in sorted(rg.items(), key=lambda kv: num.get(kv[0], 99)) if v)
 
-    def block(rg):
-        return "\n\n".join("[%s] %s\n%s" % (num.get(sid, "?"), title.get(sid, sid),
-                                            P.deliver(held[sid], [tuple(x) for x in v]))
-                           for sid, v in sorted(rg.items(), key=lambda kv: num.get(kv[0], 99)) if v)
-    return block(ri["base:" + b]["ranges"]), block(ri[copy]["extra_ranges"])
+
+def packets() -> int:
+    """$0: write each base's packet privately and show its sha256 is the same for every copy of that base."""
+    import hashlib
+    by = items()
+    out = {}
+    for c in sorted(by):
+        b = by[c]["base"]
+        out.setdefault(b, set()).add(hashlib.sha256(packet(b).encode("utf-8")).hexdigest())
+    rec = {}
+    for b, shas in sorted(out.items()):
+        (PRIVATE / ("packet_%s.txt" % b)).write_text(packet(b), encoding="utf-8")
+        rec[b] = {"copies": sum(1 for c in by if by[c]["base"] == b), "distinct_sha256": sorted(shas)}
+    (PRIVATE / "packets.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
+    print(json.dumps(rec, indent=1))
+    return 0 if all(len(v["distinct_sha256"]) == 1 for v in rec.values()) else 3
 
 
 def page_text(copy: str) -> str:
@@ -289,6 +306,11 @@ def battery(c: str, it: dict, sub: dict) -> None:
         mark(c, "gate", {"exit": [rc1, rc2]})
     if c in sub["advocate"] and not step_done(c, "advocate"):
         fits("advocate")
+        ip = case(c) / "issue.json"                            # the advocate's own stage cap needs room on the copy
+        iss = json.loads(ip.read_text(encoding="utf-8"))
+        if float(iss.get("run_cap_usd") or 0) < ADVOCATE_COPY_CAP:
+            iss["run_cap_usd"] = ADVOCATE_COPY_CAP
+            ip.write_text(json.dumps(iss, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         rc1 = sh([PY, str(W / "source_advocate.py"), "run", c, "--page", page], d / "advocate.log")
         rc2 = sh([PY, str(W / "ruling.py"), "advocate", c], d / "advocate_ruling.log")
         mark(c, "advocate", {"exit": [rc1, rc2]})
@@ -301,16 +323,20 @@ def battery(c: str, it: dict, sub: dict) -> None:
 def review(c: str, by: dict, who: str, reasoning: bool = True) -> dict:
     import prompts as PR
     import reply_json as RJ
-    prefix_src, extra = material(c, by)
-    question = json.loads((case(c) / "issue.json").read_text(encoding="utf-8")).get("question") or ""
-    head, _sep, tail = PR.REVIEW.partition("%(page)s")
-    sources = prefix_src + ("\n\n" + extra if extra else "")
-    full = PR.REVIEW % {"question": question, "sources": sources, "page": page_text(c)}
-    cut = full.index(prefix_src) + len(prefix_src)              # the cached prefix ends with the base's union
+    import hashlib
+    b = by[c]["base"]
+    pk = packet(b)
+    want = json.loads((PRIVATE / "packets.json").read_text(encoding="utf-8"))[b]["distinct_sha256"]
+    if [hashlib.sha256(pk.encode("utf-8")).hexdigest()] != want:
+        raise SystemExit("the evidence packet for %s is not the frozen one" % b)
+    question = json.loads((case(b) / "issue.json").read_text(encoding="utf-8")).get("question") or ""   # original
+    full = PR.REVIEW % {"question": question, "sources": pk, "page": page_text(c)}
+    cut = full.index(pk) + len(pk)                              # the cached prefix: question + the base's packet
     prefix, rest = full[:cut], full[cut:]
     issue = c
-    role = "planted-review-%s%s" % (who, "" if reasoning else "-off")
-    out = {"who": who, "reasoning": reasoning, "attempts": []}
+    role = "planted-review-%s%s" % (who, "" if reasoning else "-low")
+    out = {"who": who, "effort": "default" if reasoning else "low", "attempts": [],
+           "packet_sha256": want[0]}
     for attempt in (1, 2):
         if who == "claude":
             import anthropic
@@ -318,7 +344,11 @@ def review(c: str, by: dict, who: str, reasoning: bool = True) -> dict:
             key = next(l.split("=", 1)[1].strip().strip("'\"") for l in (ROOT / "backend/.env").read_text().splitlines()
                        if l.startswith("ANTHROPIC_API_KEY="))
             cl = sl.metered(anthropic.Anthropic(api_key=key), script="planted/run.py", issue=issue, role=role)
-            kw = {"thinking": {"type": "adaptive"}} if reasoning else {"thinking": {"type": "disabled"}}
+            # ruling A on the reasoning-off fork: Opus 5.5 cannot turn thinking off; the second arm is the same model,
+            # prompt and packet at effort "low" (the first arm runs at the default effort)
+            kw = {"thinking": {"type": "adaptive"}}
+            if not reasoning:
+                kw["extra_body"] = {"output_config": {"effort": "low"}}
             r = cl.messages.create(model=CLAUDE, max_tokens=MAX_OUT, messages=[{"role": "user", "content": [
                 {"type": "text", "text": prefix, "cache_control": {"type": "ephemeral"}},
                 {"type": "text", "text": rest}]}], **kw)
@@ -362,11 +392,16 @@ def review(c: str, by: dict, who: str, reasoning: bool = True) -> dict:
     return out
 
 
-def reviews(c: str, by: dict, sub: dict) -> None:
+ARMS = ("review_claude", "review_google", "review_claude_off", "review_openai")
+
+
+def reviews(c: str, by: dict, sub: dict, only: str | None = None) -> None:
     plan_ = [("claude", True, "review_claude", True), ("google", True, "review_google", c in sub["google"]),
-             ("openai", True, "review_openai", c in sub["openai"]),
-             ("claude", False, "review_claude_off", c in sub["claude_off"])]
+             ("claude", False, "review_claude_off", c in sub["claude_off"]),
+             ("openai", True, "review_openai", c in sub["openai"])]
     for who, reasoning, step, wanted in plan_:
+        if only and step != only:
+            continue
         if wanted and not step_done(c, step):
             fits(step)
             try:
@@ -386,9 +421,15 @@ def run() -> int:
     sub = json.loads((PRIVATE / "subsets.json").read_text(encoding="utf-8"))
     try:
         baseline(by)
-        for c in sorted(by):
+        adv = [c for c in sorted(by) if c in sub["advocate"]]      # first: their stage reservation is the largest
+        for c in adv + [c for c in sorted(by) if c not in sub["advocate"]]:
             battery(c, by[c], sub)
-            reviews(c, by, sub)
+        # the reviewer arms in priority order (the primary comparison first), each grouped by base so the cached
+        # packet is reused: Claude, Google, Claude at effort low, OpenAI; the second read last
+        order = sorted(by, key=lambda x: (by[x]["base"], x))
+        for arm in ARMS:
+            for c in order:
+                reviews(c, by, sub, only=arm)
         if not step_done("second-read", "second_read"):
             fits("second_read")
             import second_read as SR
@@ -411,4 +452,4 @@ def status() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit({"plan": plan, "run": run, "status": status}[sys.argv[1]]())
+    sys.exit({"plan": plan, "run": run, "status": status, "packets": packets}[sys.argv[1]]())

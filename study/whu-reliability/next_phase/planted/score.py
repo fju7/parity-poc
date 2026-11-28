@@ -26,6 +26,13 @@ match and Claude's at 0.5 is also <= it). On the wrong items, paired: WHU "catch
 and the exact two-sided McNemar p < 0.05; the reviewer "catches more" if the reverse; else "no detectable
 difference". Everything else (each check, each type, Google, OpenAI, style, effort, Brier, the second read) is
 reported as descriptive only (advisor's ruling 2 on P235).
+
+CLUSTERING (advisor's ruling 2 after the outside review; frozen before any result): the items come from 4 base
+pages, so they are not independent. For each reviewer, WHU core's advantage (WHU core catch - reviewer catch at the
+matched threshold, on the paired wrong items) is reported per base page, and recomputed with each base page left out
+in turn. The pooled power figure assumes independent items and is optimistic with 4 base pages; the cluster-aware
+power (power.json, cluster_power) is reported beside it. The primary verdict above is unchanged in form; the
+per-base and leave-one-out figures say how far it rests on one page.
 """
 from __future__ import annotations
 
@@ -191,11 +198,12 @@ def judge(c, it, step):
         except (TypeError, ValueError):
             pw = 0.0
         s = str(p.get("sentence") or "")
-        hit = any(same(s, e) for e in edited(it))
-        if not hit and deleted(it) and (s.strip().upper() == "OMITTED" or p.get("kind") == "omitted"):
-            got = words(str(p.get("passage") or "") + " " + str(p.get("why") or ""))
+        kind = str(p.get("kind") or "")
+        hit = kind not in ("omission", "purpose") and any(same(s, e) for e in edited(it))
+        if not hit and deleted(it) and kind == "omission":
+            got = words(" ".join(str(p.get(k) or "") for k in ("finding", "passage", "why")))
             hit = bool(key_words) and len(got & key_words) / max(1, min(len(got), len(key_words))) >= OMIT_SHARE
-        if not hit and it["type"] == "purpose_miss" and p.get("kind") == "purpose":
+        if not hit and it["type"] == "purpose_miss" and kind == "purpose":
             hit = True
         if hit:
             score = max(score, pw)
@@ -223,7 +231,8 @@ def main() -> int:
     for x in copies:
         c, it = x["copy"], its[x["item_id"]]
         case = store.case_dir(c)
-        row = {"item_id": it["item_id"], "copy": c, "type": it["type"], "set": it["set"], "label": it["label"],
+        row = {"item_id": it["item_id"], "copy": c, "copy_base": it["base"], "type": it["type"], "set": it["set"],
+               "label": it["label"],
                "style": it.get("style"), "pair": it.get("pair"), "checks": {}, "judges": {}}
         row["checks"]["code"] = check_code(c, it, base_rows[it["base"]])
         row["checks"]["audit"] = check_audit(case, it) if (RUN / c / "audit.json").exists() else "not run"
@@ -262,8 +271,8 @@ def summarise(detail):
                      for k in CHECKS}
     out["checks"]["whu_core"] = {"catch": rate([d["whu_core"] for d in wrong]),
                                  "false_alarm": rate([d["whu_core"] for d in right])}
-    out["by_type"] = {t: {k: rate([d["checks"][k] for d in wrong if d["type"] == t]) for k in CHECKS + ("whu_core",)
-                          if True} for t in sorted({d["type"] for d in wrong})}
+    out["by_type"] = {t: {k: rate([d["checks"][k] for d in wrong if d["type"] == t]) for k in CHECKS}
+                      for t in sorted({d["type"] for d in wrong})}
     for t in out["by_type"]:
         out["by_type"][t]["whu_core"] = rate([d["whu_core"] for d in wrong if d["type"] == t])
     whu_fa = out["checks"]["whu_core"]["false_alarm"]["rate"] or 0.0
@@ -294,9 +303,29 @@ def summarise(detail):
                       "pairs": len(pairs), "whu_core_catch": round(wr, 3) if wr is not None else None,
                       "claude_catch": round(rr, 3) if rr is not None else None, "whu_only": b, "claude_only": c,
                       "p": round(p, 4), "threshold": thr, "whu_core_false_alarm": whu_fa, "verdict": verdict}
+    out["clustering"] = {step: clusters(detail, judges[step]["threshold_matched_to_whu_core"], step)
+                         for step in ("review_claude", "review_google", "review_openai")}
+    out["clustering"]["note"] = ("pooled figures assume independent items; with 4 base pages they are optimistic "
+                                 "(advisor's ruling 2 after the outside review)")
     out["style"] = style(detail)
     out["effort"] = {"claude_on": judges["review_claude"], "claude_off": judges["review_claude_off"]}
     return out
+
+
+def advantage(rows, thr, step):
+    pairs = [(d["whu_core"], d["judges"][step][1] >= thr) for d in rows
+             if d["label"] == "wrong" and d["whu_core"] in (True, False) and d["judges"][step][0] == "measured"]
+    if not pairs or thr is None:
+        return {"pairs": len(pairs), "advantage": None}
+    w = sum(1 for a, _b in pairs if a) / len(pairs)
+    r = sum(1 for _a, b in pairs if b) / len(pairs)
+    return {"pairs": len(pairs), "whu_core": round(w, 3), "reviewer": round(r, 3), "advantage": round(w - r, 3)}
+
+
+def clusters(detail, thr, step):
+    bases = sorted({d["copy_base"] for d in detail})
+    return {"per_base": {b: advantage([d for d in detail if d["copy_base"] == b], thr, step) for b in bases},
+            "leave_one_out": {b: advantage([d for d in detail if d["copy_base"] != b], thr, step) for b in bases}}
 
 
 def matched_threshold(correct_scores, target):

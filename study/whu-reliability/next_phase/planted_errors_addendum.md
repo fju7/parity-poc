@@ -95,3 +95,41 @@ rest of the test (`planted/FREEZE.json`).
 3. **Re-frozen in one recorded commit.** FREEZE.json lists the earlier freeze's fingerprint under "previous". The
    copies, subsets (the gate's now includes fake citations) and reviewer inputs were rebuilt on the 120 kept
    items before any paid call, and the needed cap was recomputed.
+
+## After the second freeze (31896b5): the advisor's rulings after an outside review, 2026-11-28
+
+The run was paused before its next reviewer call. Spent to then: $28.11 on the line.
+- Key check: $0.17.
+- Baseline overstatement: $0.44.
+- WHU steps on 49 copies: audit $5.26, changecheck $0.75, gate $1.66, overstatement $0.07.
+- Reviewers under the first prompt: Claude 49 calls $12.17, OpenAI 14 calls $5.66, Google 26 calls $1.93. The 20
+  reasoning-off attempts were all rejected (HTTP 400) at $0.
+
+1. **Reviewer fairness.**
+   - (a) **Fixed packet per base page.** The reviewer's evidence packet is the union of what WHU's checks received
+     for the BASE page: identical bytes for every copy and version of that page, including copies where a finding
+     was deleted. Its sha256 is one per base across all copies (packets.json: 01c 31 copies, 02b 30, 03b 29, 04c
+     30). The runner refuses a reviewer call whose packet differs.
+   - (b) **The prompt.** The reviewer gets the original question (the base's issue.json). Its prompt names every
+     error type the score counts: wrong or unsupported, citation (wrong or fake), overstated, direction, scope,
+     conflict, omission, purpose. Its output can report an omission ({"kind": "omission", "finding", "passage"}) or
+     a purpose miss ({"kind": "purpose"}), not only a sentence. score.py matches those kinds to deletions and
+     purpose misses.
+   - (c) **Inspection.** The inputs for one omitted-headline item and one purpose-miss item were inspected at $0,
+     then run once each live on Claude ($0.2503, $0.2609). Those two calls are not pooled with the run.
+2. **Clustering** (in the frozen comparison rule before any results). WHU's advantage over each reviewer is
+   reported per base page and recomputed with each base page left out. The pooled power assumes independent items
+   and is optimistic with 4 base pages. power.py gives the cluster-aware figures.
+3. **The earlier reviewer results** ($19.76, plus 20 refused attempts) are set aside under
+   run/_set_aside_2026-11-28_old_prompt and not pooled. The 3 advocate and omission step records are set aside too
+   (0 calls, $0). The advocate had refused to start: its own stage estimate (up to $17.19 for 4 sources) exceeded
+   the $6 per-copy cap. Advocate copies now get a cap of $18 by code, their step reserves $17.20, and they run
+   first, where the line has the most room.
+4. **The reasoning-off fork, option A.** Opus 5.5 cannot turn thinking off at any effort level (HTTP 400). The
+   second Claude arm is the same model, prompt and packet at output_config effort "low"; the first runs at the
+   default effort.
+5. **Order and cap.** The reviewer arms run in priority order, each grouped by base so the cached packet is reused:
+   Claude (the primary comparison), Google, Claude at low effort, OpenAI, then the second read. The needed cap is
+   recomputed from what the line has spent and from measured per-call costs (estimate_final.py; a running maximum
+   of spent-so-far plus the next step's cap). It is $88.87 on the line ($89). RUN_CAP = 88.87, counted over the
+   whole line, the key check included.

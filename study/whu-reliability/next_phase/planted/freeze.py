@@ -23,9 +23,9 @@ RECORD = HERE / "FREEZE.json"
 COMMITTED = ("planted_errors_design.md", "planted_errors_addendum.md", "planted/score.py", "planted/prompts.py", "planted/run.py",
              "planted/copies.py", "planted/reviewer_input.py", "planted/plant_easy.py", "planted/bundle.py",
              "planted/key_check.py", "planted/second_read.py", "planted/estimate_final.py", "planted/fake_registry_check.py",
-             "planted/freeze.py")
+             "planted/power.py", "planted/freeze.py")
 PRIVATE_FILES = ("kept_items.jsonl", "copies.json", "subsets.json", "reviewer_inputs.json", "keycheck.jsonl",
-                 "second_read_inputs.json", "fake_registry_check.jsonl")
+                 "second_read_inputs.json", "fake_registry_check.jsonl", "packets.json", "power.json")
 
 
 def sha(p: Path) -> str:

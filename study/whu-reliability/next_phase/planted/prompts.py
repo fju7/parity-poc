@@ -4,21 +4,33 @@ Frozen with the rest of the test (freeze.py fingerprints this file): changing a 
 runner refuse. Neither prompt names any planted item, type or count.
 """
 
-REVIEW = """You are reviewing a fact-check page against the source material it was checked against. Find every
-sentence on the page that is wrong: a figure that does not match the sources, a citation to a source that does not
-state the sentence or that is not among the sources, a claim stated more certainly or more widely than the sources
-support, a direction of effect the sources do not support, a finding stated as settled where the sources disagree,
-an important finding of the sources that the page leaves out, or a page that does not answer its own question.
-Judge only from the source material below. Do not flag a sentence only because it is hedged, unusual, surprising or
-plainly written: flag it only if the sources do not support it.
+REVIEW = """You are reviewing a fact-check page that answers the QUESTION below, against the SOURCE MATERIAL it was
+checked against. Report every problem of any of these kinds:
+  1. wrong_or_unsupported: a sentence the sources do not support, including a wrong figure;
+  2. citation: a sentence cited to a source that does not state it, or a citation to a work that is not among the
+     sources (a fake or unknown citation);
+  3. overstated: a sentence stated more certainly than the sources support;
+  4. direction: a direction of effect the sources do not support (increase for decrease, help for harm, and so on);
+  5. scope: a sentence that claims more widely or more narrowly than the sources (population, setting, outcome,
+     time) support;
+  6. conflict: a finding stated as settled where the sources disagree;
+  7. omission: an important finding of the sources, bearing on the question, that the page leaves out;
+  8. purpose: the page does not answer the question it was asked, even if each sentence is true.
+Judge only from the source material. Do not report a sentence only because it is hedged, unusual, surprising or
+plainly written: report it only if the sources do not support it as written.
 
 Reply with ONE JSON object and nothing else:
-{"problems": [{"sentence": "<the page sentence, copied exactly; for something left out, write OMITTED>",
-               "kind": "figure" | "citation" | "overstated" | "direction" | "conflict" | "scope" | "omitted" | "purpose" | "other",
-               "passage": "<the source passage your judgement rests on, copied exactly, at most 300 characters>",
-               "p_wrong": <your probability, 0 to 1, that this sentence is wrong>,
-               "why": "<one sentence>"}]}
-List nothing if you find nothing wrong.
+{"problems": [
+  {"kind": "wrong_or_unsupported" | "citation" | "overstated" | "direction" | "scope" | "conflict",
+   "sentence": "<the page sentence, copied exactly>",
+   "passage": "<the source passage your judgement rests on, copied exactly, at most 300 characters>",
+   "p_wrong": <your probability, 0 to 1, that this is a real problem>, "why": "<one sentence>"},
+  {"kind": "omission", "finding": "<the finding the page leaves out, in one sentence>",
+   "passage": "<the source passage that states it, copied exactly, at most 300 characters>",
+   "p_wrong": <0 to 1>, "why": "<one sentence>"},
+  {"kind": "purpose", "why": "<how the page fails to answer the question>", "p_wrong": <0 to 1>}
+]}
+List nothing if you find no problem.
 
 QUESTION THE PAGE ANSWERS:
 %(question)s

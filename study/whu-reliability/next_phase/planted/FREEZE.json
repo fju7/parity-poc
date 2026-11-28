@@ -1,19 +1,20 @@
 {
  "committed": {
   "planted_errors_design.md": "8c186070557de88d3334cfec23e88ba723820de9ef92d28de58f70fa9fb08ac8",
-  "planted_errors_addendum.md": "9c9ff93f5dd416d37b807d1598e1bb50a1608e2b55417c78fa3bd867cd3ce7e0",
-  "planted/score.py": "02da46935a8ea01ce5a5f132de9b1759bb5068a2b9f600b44f67a03a1dab662b",
-  "planted/prompts.py": "9de06d03b3809163647b60e824db1f78d8a319088bf531d28f83e51c2e5323b7",
-  "planted/run.py": "2e6eb38011032730b92d26f94f174c797ab061b6df194fcc9688180b7f1a0bca",
+  "planted_errors_addendum.md": "91db25d0fd07ec9c1cdddaba3aacaa970369bbeaffcd55f0a284c4411ee46787",
+  "planted/score.py": "7de47e12bc25ef1e2eb8ee03cac56b1dada0fb2a8c22306032e8532a4d41006e",
+  "planted/prompts.py": "17b7b241b5303c9a3cc7a4523bee4bda53d2d234fed532244d0c8454bd9d7a08",
+  "planted/run.py": "ae2fe4a7bba04ae7be64d44029d47670b96b2c18b6d00293e82d271d689b95d9",
   "planted/copies.py": "a110d6c93351a71fa111606aa7f5048b29142908c5552a89090d62c5383e434f",
   "planted/reviewer_input.py": "64a907ad607f1854891299f0fd9d2cf2562e136350621ac4ad12fd019a02abd6",
   "planted/plant_easy.py": "f1ac7d6c928ddcd1fd7beaa7938478d05f0eb0236634c7c14f4099ef20d1df1d",
   "planted/bundle.py": "c272ee09b480db54ad875841d6efd415768e8fbb783e34b78ad19fc71978bdfa",
   "planted/key_check.py": "bf1a7d26f355429581fbf4d05b41ac04132be00404e9033eeef0b310903f0c9b",
   "planted/second_read.py": "f42a42f1f35e6df68e2e79e6af03c124c1933127075575d7b112312c573a6b28",
-  "planted/estimate_final.py": "b1938bced2170edadeaa2e21bf007201c1101f01ed01668f14c70ecb7cd179c2",
+  "planted/estimate_final.py": "46fe034e3abdce4b7075c64fa5e8c90f3a34ba806ea21976b206b57b849ddc61",
   "planted/fake_registry_check.py": "d7f30ee2aaf3cf96e4fb7528c148fa5de1a2752a552f41c3011b65373d73f883",
-  "planted/freeze.py": "c177eaf3aca423c348559e4a7827f39fbfca8beacab207ec3d2ed29c55e126f6"
+  "planted/power.py": "b9679083ba9893992068155ffcc666f499ffba3a836f41a6dd5b064493011ff6",
+  "planted/freeze.py": "7bf14ef9074ff2cbf18ad3af09b55f6742a7ec5b72d3aa7531410122d4f27204"
  },
  "private": {
   "kept_items.jsonl": "e809760eacd1deb767385811be8669a5189b213329297dba1dcf30d0b9efaea2",
@@ -22,14 +23,20 @@
   "reviewer_inputs.json": "d9163f8955d243fd645b64aba31aab083748cea85f2d41023d5ae039f0c18c76",
   "keycheck.jsonl": "d7ee1248031679565dc8ad9d4ed9dc526985686e8042a6fce2a099141f6e7bcb",
   "second_read_inputs.json": "3262bee456f149e700a9b91b45dbdc1abdf154d1b8218cf3462f477d9d8bd7d5",
-  "fake_registry_check.jsonl": "c853d11e0e679cecb7ea7444660f7999a017e545a3bd8e80640416a14bb78940"
+  "fake_registry_check.jsonl": "c853d11e0e679cecb7ea7444660f7999a017e545a3bd8e80640416a14bb78940",
+  "packets.json": "4bb5da6baf01d53958adb5ab108e30d86bc0c818d5371077d492f88dd29abfe7",
+  "power.json": "b2733d3b8a14ade8e6d4430e53f700c277bd09cfe3856cf7558672b93e130336"
  },
  "previous": [
   {
    "sha256": "dbf8bea003abd604a5931986cd37155f27261f80d468a247d547d9b2da938dec",
    "written_at": "2026-11-28T16:00:57+00:00"
+  },
+  {
+   "sha256": "d03677c242e2a9486290b017fd5f4e8eac2a173e204776f58b1203c3f76141f8",
+   "written_at": "2026-11-28T16:55:02+00:00"
   }
  ],
- "written_at": "2026-11-28T16:55:02+00:00",
+ "written_at": "2026-11-28T20:02:35+00:00",
  "what": "sha256 of every frozen file of the planted-errors test; run.py refuses any paid call on a mismatch. The private files are not in the repo; only their hashes are."
 }
