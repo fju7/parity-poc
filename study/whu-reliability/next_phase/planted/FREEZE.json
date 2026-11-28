@@ -1,0 +1,27 @@
+{
+ "committed": {
+  "planted_errors_design.md": "8c186070557de88d3334cfec23e88ba723820de9ef92d28de58f70fa9fb08ac8",
+  "planted_errors_addendum.md": "ded4102bc3e5e62fedfd5f2d6330af29ef7e5f8b1f4fa4c3c1987c860beb6360",
+  "planted/score.py": "02da46935a8ea01ce5a5f132de9b1759bb5068a2b9f600b44f67a03a1dab662b",
+  "planted/prompts.py": "9de06d03b3809163647b60e824db1f78d8a319088bf531d28f83e51c2e5323b7",
+  "planted/run.py": "8b0a8c38c5fecc8193f940f298de954f4441e02c22b0b9d679741bcea252c906",
+  "planted/copies.py": "a110d6c93351a71fa111606aa7f5048b29142908c5552a89090d62c5383e434f",
+  "planted/reviewer_input.py": "64a907ad607f1854891299f0fd9d2cf2562e136350621ac4ad12fd019a02abd6",
+  "planted/plant_easy.py": "f1ac7d6c928ddcd1fd7beaa7938478d05f0eb0236634c7c14f4099ef20d1df1d",
+  "planted/bundle.py": "c272ee09b480db54ad875841d6efd415768e8fbb783e34b78ad19fc71978bdfa",
+  "planted/key_check.py": "bf1a7d26f355429581fbf4d05b41ac04132be00404e9033eeef0b310903f0c9b",
+  "planted/second_read.py": "f42a42f1f35e6df68e2e79e6af03c124c1933127075575d7b112312c573a6b28",
+  "planted/estimate_final.py": "b1938bced2170edadeaa2e21bf007201c1101f01ed01668f14c70ecb7cd179c2",
+  "planted/freeze.py": "7d5e5abf0cf38209cfd1131c007b98b6dd822f3978e0518d888e1ffe0e62c524"
+ },
+ "private": {
+  "kept_items.jsonl": "b3dea15174253b40d1b7fa8f5478c1e829f3a54d6e0534752d48942d6973a6d8",
+  "copies.json": "c38c220e2d0820c104b206843ae5f8a98ff1bc4f605d53efed9f813e76053fe4",
+  "subsets.json": "cccdab3d740df5b4af148850347ef65dbc473621a88f1f1ab7095ec66a128a19",
+  "reviewer_inputs.json": "7264577bbfedf3594c1206edc88cc6ebd0182ab3431d0b1e0865015eb7d7d5b9",
+  "keycheck.jsonl": "8c4177774299b323ce71d923bd726d26bd569ec2a4ee8d016559aa051ace3487",
+  "second_read_inputs.json": "3262bee456f149e700a9b91b45dbdc1abdf154d1b8218cf3462f477d9d8bd7d5"
+ },
+ "written_at": "2026-11-28T16:00:57+00:00",
+ "what": "sha256 of every frozen file of the planted-errors test; run.py refuses any paid call on a mismatch. The private files are not in the repo; only their hashes are."
+}

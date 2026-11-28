@@ -35,3 +35,6 @@ made for this test until the advisor approves its design.
   make fju7/parity-poc private. Before switching, confirm Vercel and Render deploy from the private repo." Until then
   fju7/parity-poc stays public; history is not rewritten; the untracking of source-text records (ruling 4 on
   P223-P229) applies now.
+- **WHU audit with reasoning off** (advisor's ruling 7 on P235, 2026-11-28): the planted-errors test ablates
+  reasoning on the Claude reviewer only; the same ablation of WHU's own audit (a harness variant) is a later item.
+  Not started.
