@@ -122,7 +122,30 @@ headline as caught when a code row names the dropped headline unit. Both scorers
 deleted sentence's text, and the coverage row names a source unit (`S001@a-b`), not page text. On 4 of the 8
 omitted-headline copies, the coverage row "headline conclusions accounted for" turned STOP, where it was not STOP on
 the base page. In all 4 it named exactly the planted unit (each overlaps the key span). WHU did catch those 4; the
-scoring cannot see them. Counting them would need a further ruling.
+scoring cannot see them. The advisor ruled (on P242/P243) that the rescore stands and this is
+reported beside it as a separate sensitivity figure:
+
+**SENSITIVITY, rescored after results were seen: counting coverage rows that name the planted unit, defined from the
+row definition** (P244; `planted/score_sensitivity.py`; `results/planted/sensitivity_coverage_units.json`). This is
+neither the primary result nor the rescore. The row "headline conclusions accounted for" names each unaccounted
+headline unit as `<source>@<start>-<end>`. On a wrong item, the rule counts a catch when that row is STOP on the copy,
+was not STOP on the base page, and names a unit overlapping the item's key span. On a correct item, any new STOP on
+that row counts as a false alarm. The rule is added to the code-rows check; everything else is the rescore's.
+- **What the rule catches:** 7 wrong items (4 of 8 omitted headlines, 3 of 6 purpose misses) and no correct item
+  (0/42). Only the 4 omitted headlines are new to WHU combined; the 3 purpose misses were already caught.
+- **WHU combined:** 69/78 (0.885) caught. False alarm unchanged at 23/42 (0.548). Omitted headlines 4/8.
+
+| Reviewer | Pairs | WHU combined | Reviewer at matched threshold | WHU only / reviewer only | p | Verdict |
+|---|---|---|---|---|---|---|
+| Claude (default effort) | 78 | 0.885 | 0.910 (0.25) | 4 / 6 | 0.75 | no detectable difference |
+| Google | 41 | 0.854 | 0.756 (0.50) | 7 / 3 | 0.34 | no detectable difference |
+| OpenAI | 20 | 0.800 | 0.900 (0.50) | 1 / 3 | 0.63 | no detectable difference |
+| Claude (low effort) | 24 | 0.833 | 0.958 (0.15) | 0 / 3 | 0.25 | no detectable difference |
+
+**It does not change the verdict:** there is no detectable difference against any reviewer. One thing does change.
+Against Claude, the per-base advantage is −0.045, +0.111, 0.000 and −0.167 (01c, 02b, 03b, 04c), and leaving each base
+page out gives −0.067 to +0.017 (the +0.017 is with 04c left out). So the sign is no longer negative or zero
+everywhere.
 
 **Reviewers at a threshold of 0.5:**
 
@@ -159,7 +182,7 @@ for $0.26.
 - **False alarms:** WHU raises them on more than half of correct pages (0.55), where the reviewers raise them on
   2–8%. The false alarms come from the overstatement check and the changecheck.
 - **Where WHU is weakest:** omitted headline findings, where its only catches (4 of 8, by the coverage row) are
-  invisible to the scoring, and purpose misses (4/6).
+  invisible to the rescore (counted in the sensitivity figure), and purpose misses (4/6).
 - **Where WHU is strong:** figures, direction, certainty, scope and fake citations. Its code rows catch fake
   citations deterministically.
 
@@ -168,5 +191,6 @@ for $0.26.
 - **Frozen result:** P241 (ce04942).
 - **Rescore rules:** P242 (39d4bb5).
 - **This report and the rescore output:** P243.
+- **Sensitivity figure (coverage rows naming the planted unit):** P244.
 - **Private:** the copies (`issues/WHU-SD-*`, git-ignored, kept until this report is accepted), the keys, the
   replies and the per-item detail stay in `~/Projects/whu-study-private/planted/`.
