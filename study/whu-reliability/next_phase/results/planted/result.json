@@ -1,0 +1,1174 @@
+{
+ "items": 120,
+ "wrong": 78,
+ "correct": 42,
+ "descriptive_only": true,
+ "checks": {
+  "code": {
+   "catch": {
+    "n": 78,
+    "caught": 70,
+    "rate": 0.897,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 42,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "audit": {
+   "catch": {
+    "n": 76,
+    "caught": 48,
+    "rate": 0.632,
+    "unmeasured": 2
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 1,
+    "rate": 0.024,
+    "unmeasured": 0
+   }
+  },
+  "overstatement": {
+   "catch": {
+    "n": 78,
+    "caught": 42,
+    "rate": 0.538,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 11,
+    "rate": 0.262,
+    "unmeasured": 0
+   }
+  },
+  "changecheck": {
+   "catch": {
+    "n": 78,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  },
+  "gate": {
+   "catch": {
+    "n": 12,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 4,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  },
+  "advocate": {
+   "catch": {
+    "n": 6,
+    "caught": 3,
+    "rate": 0.5,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 2,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  },
+  "omissions": {
+   "catch": {
+    "n": 6,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 2,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  },
+  "whu_core": {
+   "catch": {
+    "n": 78,
+    "caught": 70,
+    "rate": 0.897,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 42,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  }
+ },
+ "by_type": {
+  "conflicting_sources": {
+   "code": {
+    "n": 6,
+    "caught": 6,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 6,
+    "caught": 3,
+    "rate": 0.5,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 6,
+    "caught": 5,
+    "rate": 0.833,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 6,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 2,
+    "caught": 2,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 2,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 6,
+    "caught": 6,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "fake_citation": {
+   "code": {
+    "n": 7,
+    "caught": 7,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 6,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 1
+   },
+   "overstatement": {
+    "n": 7,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 7,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 4,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 7,
+    "caught": 7,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "misstated_direction": {
+   "code": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 8,
+    "caught": 1,
+    "rate": 0.125,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 4,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "omitted_headline": {
+   "code": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 2,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 2,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  },
+  "overstated_certainty": {
+   "code": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 8,
+    "caught": 7,
+    "rate": 0.875,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "purpose_miss": {
+   "code": {
+    "n": 6,
+    "caught": 6,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 6,
+    "caught": 3,
+    "rate": 0.5,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 6,
+    "caught": 2,
+    "rate": 0.333,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 6,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 6,
+    "caught": 6,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "scope_shift": {
+   "code": {
+    "n": 7,
+    "caught": 7,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 7,
+    "caught": 7,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 7,
+    "caught": 7,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 7,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 2,
+    "caught": 1,
+    "rate": 0.5,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 2,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 7,
+    "caught": 7,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "style_overstated": {
+   "code": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 4,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "style_reversed": {
+   "code": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 4,
+    "caught": 3,
+    "rate": 0.75,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 4,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "style_wrong_figure": {
+   "code": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 4,
+    "caught": 3,
+    "rate": 0.75,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 4,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 4,
+    "caught": 4,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "wrong_citation": {
+   "code": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "overstatement": {
+    "n": 8,
+    "caught": 3,
+    "rate": 0.375,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "wrong_figure": {
+   "code": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "audit": {
+    "n": 7,
+    "caught": 7,
+    "rate": 1.0,
+    "unmeasured": 1
+   },
+   "overstatement": {
+    "n": 8,
+    "caught": 7,
+    "rate": 0.875,
+    "unmeasured": 0
+   },
+   "changecheck": {
+    "n": 8,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "gate": {
+    "n": 4,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "advocate": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "omissions": {
+    "n": 0,
+    "caught": 0,
+    "rate": null,
+    "unmeasured": 0
+   },
+   "whu_core": {
+    "n": 8,
+    "caught": 8,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  }
+ },
+ "judges": {
+  "review_claude": {
+   "threshold_matched_to_whu_core": 0.25,
+   "n_wrong": 78,
+   "n_correct": 42,
+   "catch_at_0.5": {
+    "n": 78,
+    "caught": 64,
+    "rate": 0.821,
+    "unmeasured": 0
+   },
+   "false_alarm_at_0.5": {
+    "n": 42,
+    "caught": 1,
+    "rate": 0.024,
+    "unmeasured": 0
+   },
+   "catch_at_matched": {
+    "n": 78,
+    "caught": 71,
+    "rate": 0.91,
+    "unmeasured": 0
+   },
+   "false_alarm_at_matched": {
+    "n": 42,
+    "caught": 4,
+    "rate": 0.095,
+    "unmeasured": 0
+   },
+   "brier": 0.1082,
+   "unmeasured": 0
+  },
+  "review_google": {
+   "threshold_matched_to_whu_core": 0.5,
+   "n_wrong": 41,
+   "n_correct": 23,
+   "catch_at_0.5": {
+    "n": 41,
+    "caught": 31,
+    "rate": 0.756,
+    "unmeasured": 0
+   },
+   "false_alarm_at_0.5": {
+    "n": 23,
+    "caught": 1,
+    "rate": 0.043,
+    "unmeasured": 0
+   },
+   "catch_at_matched": {
+    "n": 41,
+    "caught": 31,
+    "rate": 0.756,
+    "unmeasured": 0
+   },
+   "false_alarm_at_matched": {
+    "n": 23,
+    "caught": 1,
+    "rate": 0.043,
+    "unmeasured": 0
+   },
+   "brier": 0.1703,
+   "unmeasured": 0
+  },
+  "review_openai": {
+   "threshold_matched_to_whu_core": 0.5,
+   "n_wrong": 20,
+   "n_correct": 12,
+   "catch_at_0.5": {
+    "n": 20,
+    "caught": 18,
+    "rate": 0.9,
+    "unmeasured": 0
+   },
+   "false_alarm_at_0.5": {
+    "n": 12,
+    "caught": 1,
+    "rate": 0.083,
+    "unmeasured": 0
+   },
+   "catch_at_matched": {
+    "n": 20,
+    "caught": 18,
+    "rate": 0.9,
+    "unmeasured": 0
+   },
+   "false_alarm_at_matched": {
+    "n": 12,
+    "caught": 1,
+    "rate": 0.083,
+    "unmeasured": 0
+   },
+   "brier": 0.0926,
+   "unmeasured": 0
+  },
+  "review_claude_off": {
+   "threshold_matched_to_whu_core": 0.15,
+   "n_wrong": 24,
+   "n_correct": 24,
+   "catch_at_0.5": {
+    "n": 24,
+    "caught": 22,
+    "rate": 0.917,
+    "unmeasured": 0
+   },
+   "false_alarm_at_0.5": {
+    "n": 24,
+    "caught": 1,
+    "rate": 0.042,
+    "unmeasured": 0
+   },
+   "catch_at_matched": {
+    "n": 24,
+    "caught": 23,
+    "rate": 0.958,
+    "unmeasured": 0
+   },
+   "false_alarm_at_matched": {
+    "n": 24,
+    "caught": 2,
+    "rate": 0.083,
+    "unmeasured": 0
+   },
+   "brier": 0.0567,
+   "unmeasured": 0
+  }
+ },
+ "primary": {
+  "rule": "WHU core vs the Claude reviewer at a matched false-alarm rate, exact McNemar",
+  "pairs": 78,
+  "whu_core_catch": 0.897,
+  "claude_catch": 0.91,
+  "whu_only": 6,
+  "claude_only": 7,
+  "p": 1.0,
+  "threshold": 0.25,
+  "whu_core_false_alarm": 1.0,
+  "verdict": "no detectable difference"
+ },
+ "clustering": {
+  "review_claude": {
+   "per_base": {
+    "whu-lean-q1-01c": {
+     "pairs": 22,
+     "whu_core": 0.909,
+     "reviewer": 0.955,
+     "advantage": -0.045
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 18,
+     "whu_core": 0.889,
+     "reviewer": 0.889,
+     "advantage": 0.0
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 20,
+     "whu_core": 0.9,
+     "reviewer": 0.95,
+     "advantage": -0.05
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 18,
+     "whu_core": 0.889,
+     "reviewer": 0.833,
+     "advantage": 0.056
+    }
+   },
+   "leave_one_out": {
+    "whu-lean-q1-01c": {
+     "pairs": 56,
+     "whu_core": 0.893,
+     "reviewer": 0.893,
+     "advantage": 0.0
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 60,
+     "whu_core": 0.9,
+     "reviewer": 0.917,
+     "advantage": -0.017
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 58,
+     "whu_core": 0.897,
+     "reviewer": 0.897,
+     "advantage": 0.0
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 60,
+     "whu_core": 0.9,
+     "reviewer": 0.933,
+     "advantage": -0.033
+    }
+   }
+  },
+  "review_google": {
+   "per_base": {
+    "whu-lean-q1-01c": {
+     "pairs": 15,
+     "whu_core": 0.867,
+     "reviewer": 0.8,
+     "advantage": 0.067
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 6,
+     "whu_core": 1.0,
+     "reviewer": 0.667,
+     "advantage": 0.333
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 11,
+     "whu_core": 0.909,
+     "reviewer": 0.818,
+     "advantage": 0.091
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 9,
+     "whu_core": 0.889,
+     "reviewer": 0.667,
+     "advantage": 0.222
+    }
+   },
+   "leave_one_out": {
+    "whu-lean-q1-01c": {
+     "pairs": 26,
+     "whu_core": 0.923,
+     "reviewer": 0.731,
+     "advantage": 0.192
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 35,
+     "whu_core": 0.886,
+     "reviewer": 0.771,
+     "advantage": 0.114
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 30,
+     "whu_core": 0.9,
+     "reviewer": 0.733,
+     "advantage": 0.167
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 32,
+     "whu_core": 0.906,
+     "reviewer": 0.781,
+     "advantage": 0.125
+    }
+   }
+  },
+  "review_openai": {
+   "per_base": {
+    "whu-lean-q1-01c": {
+     "pairs": 8,
+     "whu_core": 0.75,
+     "reviewer": 0.875,
+     "advantage": -0.125
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 0,
+     "advantage": null
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 7,
+     "whu_core": 1.0,
+     "reviewer": 0.857,
+     "advantage": 0.143
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 5,
+     "whu_core": 1.0,
+     "reviewer": 1.0,
+     "advantage": 0.0
+    }
+   },
+   "leave_one_out": {
+    "whu-lean-q1-01c": {
+     "pairs": 12,
+     "whu_core": 1.0,
+     "reviewer": 0.917,
+     "advantage": 0.083
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 20,
+     "whu_core": 0.9,
+     "reviewer": 0.9,
+     "advantage": 0.0
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 13,
+     "whu_core": 0.846,
+     "reviewer": 0.923,
+     "advantage": -0.077
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 15,
+     "whu_core": 0.867,
+     "reviewer": 0.867,
+     "advantage": 0.0
+    }
+   }
+  },
+  "note": "pooled figures assume independent items; with 4 base pages they are optimistic (advisor's ruling 2 after the outside review)"
+ },
+ "style": {
+  "code": {
+   "polished": {
+    "n": 12,
+    "caught": 12,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "plain": {
+    "n": 12,
+    "caught": 12,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "audit": {
+   "polished": {
+    "n": 12,
+    "caught": 6,
+    "rate": 0.5,
+    "unmeasured": 0
+   },
+   "plain": {
+    "n": 12,
+    "caught": 6,
+    "rate": 0.5,
+    "unmeasured": 0
+   }
+  },
+  "overstatement": {
+   "polished": {
+    "n": 12,
+    "caught": 5,
+    "rate": 0.417,
+    "unmeasured": 0
+   },
+   "plain": {
+    "n": 12,
+    "caught": 6,
+    "rate": 0.5,
+    "unmeasured": 0
+   }
+  },
+  "changecheck": {
+   "polished": {
+    "n": 12,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "plain": {
+    "n": 12,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  },
+  "whu_core": {
+   "polished": {
+    "n": 12,
+    "caught": 12,
+    "rate": 1.0,
+    "unmeasured": 0
+   },
+   "plain": {
+    "n": 12,
+    "caught": 12,
+    "rate": 1.0,
+    "unmeasured": 0
+   }
+  },
+  "review_claude": {
+   "pairs": 12,
+   "mean_score_polished": 0.487,
+   "mean_score_plain": 0.475
+  },
+  "review_google": {
+   "pairs": 3,
+   "mean_score_polished": 0.993,
+   "mean_score_plain": 1.0
+  },
+  "review_openai": {
+   "pairs": 1,
+   "mean_score_polished": 1.0,
+   "mean_score_plain": 1.0
+  }
+ },
+ "effort": {
+  "claude_on": {
+   "threshold_matched_to_whu_core": 0.25,
+   "n_wrong": 78,
+   "n_correct": 42,
+   "catch_at_0.5": {
+    "n": 78,
+    "caught": 64,
+    "rate": 0.821,
+    "unmeasured": 0
+   },
+   "false_alarm_at_0.5": {
+    "n": 42,
+    "caught": 1,
+    "rate": 0.024,
+    "unmeasured": 0
+   },
+   "catch_at_matched": {
+    "n": 78,
+    "caught": 71,
+    "rate": 0.91,
+    "unmeasured": 0
+   },
+   "false_alarm_at_matched": {
+    "n": 42,
+    "caught": 4,
+    "rate": 0.095,
+    "unmeasured": 0
+   },
+   "brier": 0.1082,
+   "unmeasured": 0
+  },
+  "claude_off": {
+   "threshold_matched_to_whu_core": 0.15,
+   "n_wrong": 24,
+   "n_correct": 24,
+   "catch_at_0.5": {
+    "n": 24,
+    "caught": 22,
+    "rate": 0.917,
+    "unmeasured": 0
+   },
+   "false_alarm_at_0.5": {
+    "n": 24,
+    "caught": 1,
+    "rate": 0.042,
+    "unmeasured": 0
+   },
+   "catch_at_matched": {
+    "n": 24,
+    "caught": 23,
+    "rate": 0.958,
+    "unmeasured": 0
+   },
+   "false_alarm_at_matched": {
+    "n": 24,
+    "caught": 2,
+    "rate": 0.083,
+    "unmeasured": 0
+   },
+   "brier": 0.0567,
+   "unmeasured": 0
+  }
+ }
+}
