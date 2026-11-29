@@ -186,11 +186,23 @@ for $0.26.
 - **Where WHU is strong:** figures, direction, certainty, scope and fake citations. Its code rows catch fake
   citations deterministically.
 
+**The advisor's reading** (the advisor's words in substance, recorded as relayed; not a finding of the scoring):
+WHU's chain of model checks did not outperform a single strong reviewer, and it raised far more false alarms. These
+came mainly from the overstatement check and the changecheck; the gate caught 0/12 and the omission rulings 0/6.
+Both WHU and the reviewer worked from WHU's assembled, held and bound evidence. So this test does not measure the
+value of that evidence discipline.
+
 ## Records
 
 - **Frozen result:** P241 (ce04942).
 - **Rescore rules:** P242 (39d4bb5).
 - **This report and the rescore output:** P243.
 - **Sensitivity figure (coverage rows naming the planted unit):** P244.
-- **Private:** the copies (`issues/WHU-SD-*`, git-ignored, kept until this report is accepted), the keys, the
-  replies and the per-item detail stay in `~/Projects/whu-study-private/planted/`.
+- **Report accepted:** by the advisor's ruling on P242/P243.
+- **Private:** the keys, the replies and the per-item detail stay in `~/Projects/whu-study-private/planted/`.
+- **Copies archived (P245):** the 124 copy folders (the 120 copies plus the 4 unmodified base-page copies,
+  `issues/WHU-SD-*`) and their 135 library files (`backend/data/whatholdsup/library/issues/whu-validity-sd-*.json`
+  and `_reachability_whu-validity-sd-*`) are in `~/Projects/whu-study-private/planted/copies_archive_2026-11-29/`.
+  Each was verified byte for byte before removal and carries a sha256 list; all are removed from the working tree.
+  None was ever tracked. To re-run `score_posthoc.py` or `score_sensitivity.py`, first restore the folders to
+  `issues/`, because the changecheck is read from each copy's `change-reviews.json`.
