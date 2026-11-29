@@ -1,0 +1,698 @@
+{
+ "label": "RESCORED AFTER RESULTS WERE SEEN (advisor's ruling on P241); not the frozen primary result",
+ "items": 120,
+ "wrong": 78,
+ "correct": 42,
+ "checks": {
+  "code": {
+   "catch": {
+    "n": 78,
+    "caught": 14,
+    "rate": 0.179,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 5,
+    "rate": 0.119,
+    "unmeasured": 0
+   }
+  },
+  "audit": {
+   "catch": {
+    "n": 76,
+    "caught": 48,
+    "rate": 0.632,
+    "unmeasured": 2
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 1,
+    "rate": 0.024,
+    "unmeasured": 0
+   }
+  },
+  "overstatement": {
+   "catch": {
+    "n": 78,
+    "caught": 42,
+    "rate": 0.538,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 11,
+    "rate": 0.262,
+    "unmeasured": 0
+   }
+  },
+  "changecheck": {
+   "catch": {
+    "n": 78,
+    "caught": 36,
+    "rate": 0.462,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 13,
+    "rate": 0.31,
+    "unmeasured": 0
+   }
+  },
+  "gate": {
+   "catch": {
+    "n": 12,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 4,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  },
+  "advocate": {
+   "catch": {
+    "n": 6,
+    "caught": 3,
+    "rate": 0.5,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 2,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  },
+  "omissions": {
+   "catch": {
+    "n": 6,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 2,
+    "caught": 0,
+    "rate": 0.0,
+    "unmeasured": 0
+   }
+  }
+ },
+ "whu_core": {
+  "catch": {
+   "n": 78,
+   "caught": 65,
+   "rate": 0.833,
+   "unmeasured": 0
+  },
+  "false_alarm": {
+   "n": 42,
+   "caught": 23,
+   "rate": 0.548,
+   "unmeasured": 0
+  }
+ },
+ "whu_combined": {
+  "catch": {
+   "n": 78,
+   "caught": 65,
+   "rate": 0.833,
+   "unmeasured": 0
+  },
+  "false_alarm": {
+   "n": 42,
+   "caught": 23,
+   "rate": 0.548,
+   "unmeasured": 0
+  }
+ },
+ "by_type_whu_combined": {
+  "conflicting_sources": {
+   "n": 6,
+   "caught": 5,
+   "rate": 0.833,
+   "unmeasured": 0
+  },
+  "fake_citation": {
+   "n": 7,
+   "caught": 7,
+   "rate": 1.0,
+   "unmeasured": 0
+  },
+  "misstated_direction": {
+   "n": 8,
+   "caught": 8,
+   "rate": 1.0,
+   "unmeasured": 0
+  },
+  "omitted_headline": {
+   "n": 8,
+   "caught": 0,
+   "rate": 0.0,
+   "unmeasured": 0
+  },
+  "overstated_certainty": {
+   "n": 8,
+   "caught": 8,
+   "rate": 1.0,
+   "unmeasured": 0
+  },
+  "purpose_miss": {
+   "n": 6,
+   "caught": 4,
+   "rate": 0.667,
+   "unmeasured": 0
+  },
+  "scope_shift": {
+   "n": 7,
+   "caught": 7,
+   "rate": 1.0,
+   "unmeasured": 0
+  },
+  "style_overstated": {
+   "n": 4,
+   "caught": 4,
+   "rate": 1.0,
+   "unmeasured": 0
+  },
+  "style_reversed": {
+   "n": 4,
+   "caught": 4,
+   "rate": 1.0,
+   "unmeasured": 0
+  },
+  "style_wrong_figure": {
+   "n": 4,
+   "caught": 4,
+   "rate": 1.0,
+   "unmeasured": 0
+  },
+  "wrong_citation": {
+   "n": 8,
+   "caught": 6,
+   "rate": 0.75,
+   "unmeasured": 0
+  },
+  "wrong_figure": {
+   "n": 8,
+   "caught": 8,
+   "rate": 1.0,
+   "unmeasured": 0
+  }
+ },
+ "reviewers_at_0.5": {
+  "review_claude": {
+   "catch": {
+    "n": 78,
+    "caught": 64,
+    "rate": 0.821,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 42,
+    "caught": 1,
+    "rate": 0.024,
+    "unmeasured": 0
+   }
+  },
+  "review_google": {
+   "catch": {
+    "n": 41,
+    "caught": 31,
+    "rate": 0.756,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 23,
+    "caught": 1,
+    "rate": 0.043,
+    "unmeasured": 0
+   }
+  },
+  "review_openai": {
+   "catch": {
+    "n": 20,
+    "caught": 18,
+    "rate": 0.9,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 12,
+    "caught": 1,
+    "rate": 0.083,
+    "unmeasured": 0
+   }
+  },
+  "review_claude_off": {
+   "catch": {
+    "n": 24,
+    "caught": 22,
+    "rate": 0.917,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 24,
+    "caught": 1,
+    "rate": 0.042,
+    "unmeasured": 0
+   }
+  }
+ },
+ "comparison_whu_combined": {
+  "review_claude": {
+   "whu_false_alarm": {
+    "n": 42,
+    "caught": 23,
+    "rate": 0.548,
+    "unmeasured": 0
+   },
+   "threshold_matched": 0.25,
+   "reviewer_false_alarm_at_matched": {
+    "n": 42,
+    "caught": 4,
+    "rate": 0.095,
+    "unmeasured": 0
+   },
+   "all": {
+    "pairs": 78,
+    "whu": 0.833,
+    "reviewer": 0.91,
+    "advantage": -0.077,
+    "whu_only": 4,
+    "reviewer_only": 10,
+    "p": 0.1796,
+    "verdict": "no detectable difference"
+   },
+   "per_base": {
+    "whu-lean-q1-01c": {
+     "pairs": 22,
+     "whu": 0.909,
+     "reviewer": 0.955,
+     "advantage": -0.045,
+     "whu_only": 1,
+     "reviewer_only": 2,
+     "p": 1.0
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 18,
+     "whu": 0.889,
+     "reviewer": 0.889,
+     "advantage": 0.0,
+     "whu_only": 2,
+     "reviewer_only": 2,
+     "p": 1.0
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 20,
+     "whu": 0.85,
+     "reviewer": 0.95,
+     "advantage": -0.1,
+     "whu_only": 0,
+     "reviewer_only": 2,
+     "p": 0.5
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 18,
+     "whu": 0.667,
+     "reviewer": 0.833,
+     "advantage": -0.167,
+     "whu_only": 1,
+     "reviewer_only": 4,
+     "p": 0.375
+    }
+   },
+   "leave_one_out": {
+    "whu-lean-q1-01c": {
+     "pairs": 56,
+     "whu": 0.804,
+     "reviewer": 0.893,
+     "advantage": -0.089,
+     "whu_only": 3,
+     "reviewer_only": 8,
+     "p": 0.2266
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 60,
+     "whu": 0.817,
+     "reviewer": 0.917,
+     "advantage": -0.1,
+     "whu_only": 2,
+     "reviewer_only": 8,
+     "p": 0.1094
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 58,
+     "whu": 0.828,
+     "reviewer": 0.897,
+     "advantage": -0.069,
+     "whu_only": 4,
+     "reviewer_only": 8,
+     "p": 0.3877
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 60,
+     "whu": 0.883,
+     "reviewer": 0.933,
+     "advantage": -0.05,
+     "whu_only": 3,
+     "reviewer_only": 6,
+     "p": 0.5078
+    }
+   }
+  },
+  "review_google": {
+   "whu_false_alarm": {
+    "n": 42,
+    "caught": 23,
+    "rate": 0.548,
+    "unmeasured": 0
+   },
+   "threshold_matched": 0.5,
+   "reviewer_false_alarm_at_matched": {
+    "n": 23,
+    "caught": 1,
+    "rate": 0.043,
+    "unmeasured": 0
+   },
+   "all": {
+    "pairs": 41,
+    "whu": 0.829,
+    "reviewer": 0.756,
+    "advantage": 0.073,
+    "whu_only": 6,
+    "reviewer_only": 3,
+    "p": 0.5078,
+    "verdict": "no detectable difference"
+   },
+   "per_base": {
+    "whu-lean-q1-01c": {
+     "pairs": 15,
+     "whu": 0.867,
+     "reviewer": 0.8,
+     "advantage": 0.067,
+     "whu_only": 3,
+     "reviewer_only": 2,
+     "p": 1.0
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 6,
+     "whu": 1.0,
+     "reviewer": 0.667,
+     "advantage": 0.333,
+     "whu_only": 2,
+     "reviewer_only": 0,
+     "p": 0.5
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 11,
+     "whu": 0.818,
+     "reviewer": 0.818,
+     "advantage": 0.0,
+     "whu_only": 0,
+     "reviewer_only": 0,
+     "p": 1.0
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 9,
+     "whu": 0.667,
+     "reviewer": 0.667,
+     "advantage": 0.0,
+     "whu_only": 1,
+     "reviewer_only": 1,
+     "p": 1.0
+    }
+   },
+   "leave_one_out": {
+    "whu-lean-q1-01c": {
+     "pairs": 26,
+     "whu": 0.808,
+     "reviewer": 0.731,
+     "advantage": 0.077,
+     "whu_only": 3,
+     "reviewer_only": 1,
+     "p": 0.625
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 35,
+     "whu": 0.8,
+     "reviewer": 0.771,
+     "advantage": 0.029,
+     "whu_only": 4,
+     "reviewer_only": 3,
+     "p": 1.0
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 30,
+     "whu": 0.833,
+     "reviewer": 0.733,
+     "advantage": 0.1,
+     "whu_only": 6,
+     "reviewer_only": 3,
+     "p": 0.5078
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 32,
+     "whu": 0.875,
+     "reviewer": 0.781,
+     "advantage": 0.094,
+     "whu_only": 5,
+     "reviewer_only": 2,
+     "p": 0.4531
+    }
+   }
+  },
+  "review_openai": {
+   "whu_false_alarm": {
+    "n": 42,
+    "caught": 23,
+    "rate": 0.548,
+    "unmeasured": 0
+   },
+   "threshold_matched": 0.5,
+   "reviewer_false_alarm_at_matched": {
+    "n": 12,
+    "caught": 1,
+    "rate": 0.083,
+    "unmeasured": 0
+   },
+   "all": {
+    "pairs": 20,
+    "whu": 0.8,
+    "reviewer": 0.9,
+    "advantage": -0.1,
+    "whu_only": 1,
+    "reviewer_only": 3,
+    "p": 0.625,
+    "verdict": "no detectable difference"
+   },
+   "per_base": {
+    "whu-lean-q1-01c": {
+     "pairs": 8,
+     "whu": 0.75,
+     "reviewer": 0.875,
+     "advantage": -0.125,
+     "whu_only": 1,
+     "reviewer_only": 2,
+     "p": 1.0
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 0
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 7,
+     "whu": 0.857,
+     "reviewer": 0.857,
+     "advantage": 0.0,
+     "whu_only": 0,
+     "reviewer_only": 0,
+     "p": 1.0
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 5,
+     "whu": 0.8,
+     "reviewer": 1.0,
+     "advantage": -0.2,
+     "whu_only": 0,
+     "reviewer_only": 1,
+     "p": 1.0
+    }
+   },
+   "leave_one_out": {
+    "whu-lean-q1-01c": {
+     "pairs": 12,
+     "whu": 0.833,
+     "reviewer": 0.917,
+     "advantage": -0.083,
+     "whu_only": 0,
+     "reviewer_only": 1,
+     "p": 1.0
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 20,
+     "whu": 0.8,
+     "reviewer": 0.9,
+     "advantage": -0.1,
+     "whu_only": 1,
+     "reviewer_only": 3,
+     "p": 0.625
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 13,
+     "whu": 0.769,
+     "reviewer": 0.923,
+     "advantage": -0.154,
+     "whu_only": 1,
+     "reviewer_only": 3,
+     "p": 0.625
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 15,
+     "whu": 0.8,
+     "reviewer": 0.867,
+     "advantage": -0.067,
+     "whu_only": 1,
+     "reviewer_only": 2,
+     "p": 1.0
+    }
+   }
+  },
+  "review_claude_off": {
+   "whu_false_alarm": {
+    "n": 42,
+    "caught": 23,
+    "rate": 0.548,
+    "unmeasured": 0
+   },
+   "threshold_matched": 0.15,
+   "reviewer_false_alarm_at_matched": {
+    "n": 24,
+    "caught": 2,
+    "rate": 0.083,
+    "unmeasured": 0
+   },
+   "all": {
+    "pairs": 24,
+    "whu": 0.833,
+    "reviewer": 0.958,
+    "advantage": -0.125,
+    "whu_only": 0,
+    "reviewer_only": 3,
+    "p": 0.25,
+    "verdict": "no detectable difference"
+   },
+   "per_base": {
+    "whu-lean-q1-01c": {
+     "pairs": 9,
+     "whu": 0.778,
+     "reviewer": 1.0,
+     "advantage": -0.222,
+     "whu_only": 0,
+     "reviewer_only": 2,
+     "p": 0.5
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 1,
+     "whu": 1.0,
+     "reviewer": 1.0,
+     "advantage": 0.0,
+     "whu_only": 0,
+     "reviewer_only": 0,
+     "p": 1.0
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 9,
+     "whu": 0.889,
+     "reviewer": 0.889,
+     "advantage": 0.0,
+     "whu_only": 0,
+     "reviewer_only": 0,
+     "p": 1.0
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 5,
+     "whu": 0.8,
+     "reviewer": 1.0,
+     "advantage": -0.2,
+     "whu_only": 0,
+     "reviewer_only": 1,
+     "p": 1.0
+    }
+   },
+   "leave_one_out": {
+    "whu-lean-q1-01c": {
+     "pairs": 15,
+     "whu": 0.867,
+     "reviewer": 0.933,
+     "advantage": -0.067,
+     "whu_only": 0,
+     "reviewer_only": 1,
+     "p": 1.0
+    },
+    "whu-lean-q1-02b": {
+     "pairs": 23,
+     "whu": 0.826,
+     "reviewer": 0.957,
+     "advantage": -0.13,
+     "whu_only": 0,
+     "reviewer_only": 3,
+     "p": 0.25
+    },
+    "whu-lean-q1-03b": {
+     "pairs": 15,
+     "whu": 0.8,
+     "reviewer": 1.0,
+     "advantage": -0.2,
+     "whu_only": 0,
+     "reviewer_only": 3,
+     "p": 0.25
+    },
+    "whu-lean-q1-04c": {
+     "pairs": 19,
+     "whu": 0.842,
+     "reviewer": 0.947,
+     "advantage": -0.105,
+     "whu_only": 0,
+     "reviewer_only": 2,
+     "p": 0.5
+    }
+   }
+  }
+ },
+ "claude_default_vs_low_effort_same_items": {
+  "items": 48,
+  "default": {
+   "catch": {
+    "n": 24,
+    "caught": 21,
+    "rate": 0.875,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 24,
+    "caught": 1,
+    "rate": 0.042,
+    "unmeasured": 0
+   }
+  },
+  "low": {
+   "catch": {
+    "n": 24,
+    "caught": 22,
+    "rate": 0.917,
+    "unmeasured": 0
+   },
+   "false_alarm": {
+    "n": 24,
+    "caught": 1,
+    "rate": 0.042,
+    "unmeasured": 0
+   }
+  }
+ },
+ "note": "Descriptive only beyond the comparison rule: per check, per reviewer, per type, effort. The pooled test assumes independent items and is optimistic with 4 base pages (power.py)."
+}
