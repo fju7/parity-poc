@@ -1,0 +1,441 @@
+{
+ "what": "Every preflight row label (publish.preflight on the four unmodified base pages, plus row constants not emitted there), classified from the row's definition before the post-hoc rescore (advisor's ruling on P241): FINDING = asserts something about the page's content against its sources (held documents, registry records, the outlet record); PROCESS = pipeline state, completeness, records and chain, premise records, or page-internal lints that consult no source. Only FINDING rows count as catches in the rescore.",
+ "rows": {
+  "access states are defined": {
+   "class": "PROCESS",
+   "why": "record completeness"
+  },
+  "adjudication verification": {
+   "class": "PROCESS",
+   "why": "process step (skipped for the study)"
+  },
+  "adverse claims needing the human reader": {
+   "class": "PROCESS",
+   "why": "routes claims to a person; asserts nothing against a source"
+  },
+  "advocate objections closed": {
+   "class": "PROCESS",
+   "why": "the advocate's records are closed (state)"
+  },
+  "assessment judgements stated": {
+   "class": "FINDING",
+   "why": "a held source's relevant judgement is not stated, or stated without its certainty"
+  },
+  "attributions checked against the source": {
+   "class": "FINDING",
+   "why": "a name on the page against the source's recorded author list"
+  },
+  "audit complete": {
+   "class": "PROCESS",
+   "why": "every sentence has an audit verdict (state)"
+  },
+  "belief claims rest on a verified outlet": {
+   "class": "FINDING",
+   "why": "a page claim about who holds the belief against the verified outlet record"
+  },
+  "belief holds up: every component stated by a checked sentence": {
+   "class": "PROCESS",
+   "why": "page-type requirement (records)"
+  },
+  "belief shown to be held": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "belief stated": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "bound sentences the span checks flagged": {
+   "class": "FINDING",
+   "why": "a bound sentence against its span in the held document"
+  },
+  "carried in general coverage?": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "changed sentences reviewed": {
+   "class": "PROCESS",
+   "why": "the change review ran on the current page (state)"
+  },
+  "checks can read the documents": {
+   "class": "PROCESS",
+   "why": "the held documents round-trip their own figures (tooling)"
+  },
+  "claims a source could not be opened": {
+   "class": "FINDING",
+   "why": "a page claim that a source could not be opened, against the access record"
+  },
+  "conclusion review settled": {
+   "class": "PROCESS",
+   "why": "rulings settled (state)"
+  },
+  "contrarianism guard": {
+   "class": "PROCESS",
+   "why": "premise records across issues"
+  },
+  "correction lookups that failed": {
+   "class": "PROCESS",
+   "why": "registry lookup state"
+  },
+  "counterexample hunt": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "counts within a section": {
+   "class": "PROCESS",
+   "why": "page-internal count lint; consults no source"
+  },
+  "declared findings shown to readers": {
+   "class": "PROCESS",
+   "why": "readers'-list completeness against the declarations record"
+  },
+  "design claims tied to no trial": {
+   "class": "FINDING",
+   "why": "a page claim about a study's design against the trial records"
+  },
+  "direction recorded": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "documents a substance test examined": {
+   "class": "PROCESS",
+   "why": "tooling coverage"
+  },
+  "empirical sentences bound to a span": {
+   "class": "PROCESS",
+   "why": "binding coverage (state)"
+  },
+  "empirical sentences never judged": {
+   "class": "PROCESS",
+   "why": "judging coverage (state)"
+  },
+  "every document the page links is a source": {
+   "class": "FINDING",
+   "why": "the page's links against the held sources"
+  },
+  "every document the piece rests on is in the list a reader sees": {
+   "class": "FINDING",
+   "why": "the page's sources against its source list"
+  },
+  "every quotation is recorded": {
+   "class": "PROCESS",
+   "why": "quotation record completeness"
+  },
+  "every source is a source": {
+   "class": "FINDING",
+   "why": "each listed source against the held sources"
+  },
+  "evidence standard declared": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "figures in held documents": {
+   "class": "FINDING",
+   "why": "a figure on the page against the held documents"
+  },
+  "figures resting only on somebody's reporting": {
+   "class": "FINDING",
+   "why": "a figure against a primary record"
+  },
+  "findings closed as judgement": {
+   "class": "PROCESS",
+   "why": "finding records closed (state)"
+  },
+  "findings settled by a document": {
+   "class": "PROCESS",
+   "why": "finding records settled (state)"
+  },
+  "frozen files unchanged": {
+   "class": "PROCESS",
+   "why": "frozen study files (state)"
+  },
+  "gate findings settled": {
+   "class": "PROCESS",
+   "why": "gate findings ruled (state)"
+  },
+  "generated sentences match the records": {
+   "class": "PROCESS",
+   "why": "generated sentences against the records, not the sources"
+  },
+  "headline conclusions accounted for": {
+   "class": "FINDING",
+   "why": "a held source's headline conclusion against the page (used, added or declared)"
+  },
+  "held documents intact": {
+   "class": "PROCESS",
+   "why": "document hashes (state)"
+  },
+  "homepage dates match the record": {
+   "class": "PROCESS",
+   "why": "site record"
+  },
+  "inaccessibility claims naming no source": {
+   "class": "FINDING",
+   "why": "a page claim of inaccessibility against the sources"
+  },
+  "independent sources": {
+   "class": "PROCESS",
+   "why": "count of independent sources (record)"
+  },
+  "inherited claims recorded": {
+   "class": "PROCESS",
+   "why": "record completeness"
+  },
+  "kill condition tested": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "kill condition written": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "kill condition's evidence recorded and verified": {
+   "class": "PROCESS",
+   "why": "premise record's spans"
+  },
+  "library matches the ledger": {
+   "class": "PROCESS",
+   "why": "library state"
+  },
+  "new claims about unread sources": {
+   "class": "FINDING",
+   "why": "a page claim about a source against what was read"
+  },
+  "newer editions handled": {
+   "class": "PROCESS",
+   "why": "recency records"
+  },
+  "not-read records kept": {
+   "class": "PROCESS",
+   "why": "record completeness"
+  },
+  "omission objections ruled": {
+   "class": "PROCESS",
+   "why": "omission rulings complete (state)"
+  },
+  "omissions listed as Not added (lean)": {
+   "class": "PROCESS",
+   "why": "readers'-list lines against the omission records"
+  },
+  "operator acceptance": {
+   "class": "PROCESS",
+   "why": "process step (skipped for the study)"
+  },
+  "our contribution named": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "outside review": {
+   "class": "PROCESS",
+   "why": "process step"
+  },
+  "p-value sidedness claims": {
+   "class": "PROCESS",
+   "why": "page-internal lint; consults no source"
+  },
+  "page adjudications": {
+   "class": "PROCESS",
+   "why": "process records"
+  },
+  "page cites held sources only": {
+   "class": "FINDING",
+   "why": "the page's citations against the held sources"
+  },
+  "page describes itself accurately": {
+   "class": "PROCESS",
+   "why": "page-internal status lint"
+  },
+  "page file": {
+   "class": "PROCESS",
+   "why": "file state"
+  },
+  "page gate": {
+   "class": "PROCESS",
+   "why": "the gate ran (state)"
+  },
+  "premise page: the kill condition's evidence is stated and checked": {
+   "class": "PROCESS",
+   "why": "page-type requirement (records)"
+  },
+  "priority claims stated as ours": {
+   "class": "PROCESS",
+   "why": "page-internal lint"
+  },
+  "protected sentences kept": {
+   "class": "PROCESS",
+   "why": "protected sentences against the first draft (record)"
+  },
+  "publication": {
+   "class": "PROCESS",
+   "why": "process step (skipped for the study)"
+  },
+  "questions answered by a reader": {
+   "class": "PROCESS",
+   "why": "process records"
+  },
+  "quotation sources were opened": {
+   "class": "FINDING",
+   "why": "a quotation's source against the access record"
+  },
+  "quotations match the source": {
+   "class": "FINDING",
+   "why": "a quotation against the held text"
+  },
+  "reader corrections": {
+   "class": "PROCESS",
+   "why": "process records"
+  },
+  "reader with a decision": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "reading statement matches what the checking stages received": {
+   "class": "PROCESS",
+   "why": "reading statements against the stages' records"
+  },
+  "registry claims match the registry": {
+   "class": "FINDING",
+   "why": "a page claim against the registry record"
+  },
+  "registry facts": {
+   "class": "FINDING",
+   "why": "a page fact against the registry record"
+  },
+  "registry figures": {
+   "class": "FINDING",
+   "why": "a page figure against the registry record"
+  },
+  "rule 1 — sentences declared framing": {
+   "class": "PROCESS",
+   "why": "binding declarations (state)"
+  },
+  "rule 1 — sentences not yet bound": {
+   "class": "PROCESS",
+   "why": "binding coverage (state)"
+  },
+  "rule 1 — sentences resting on WHU's committed records": {
+   "class": "PROCESS",
+   "why": "binding coverage (state)"
+  },
+  "rule 1 — written from a document we hold": {
+   "class": "FINDING",
+   "why": "a sentence against the held document it is written from"
+  },
+  "rule 2 — every sentence declares its kind, judgements show their work": {
+   "class": "PROCESS",
+   "why": "declaration coverage (state)"
+  },
+  "scope declared": {
+   "class": "PROCESS",
+   "why": "premise record"
+  },
+  "sentences neither rule examined": {
+   "class": "PROCESS",
+   "why": "coverage (state)"
+  },
+  "sentences rest on received text": {
+   "class": "FINDING",
+   "why": "a sentence against the text the checking stages received"
+  },
+  "sentences resting on the source store": {
+   "class": "PROCESS",
+   "why": "binding coverage (state)"
+  },
+  "sentences still to revalidate": {
+   "class": "PROCESS",
+   "why": "coverage (state)"
+  },
+  "sentences surer than their sources (B19-B21)": {
+   "class": "FINDING",
+   "why": "a sentence's certainty against its source"
+  },
+  "sentences the gate has seen": {
+   "class": "PROCESS",
+   "why": "gate coverage (state)"
+  },
+  "sentences with no declared bucket": {
+   "class": "PROCESS",
+   "why": "declaration coverage (state)"
+  },
+  "source advocate": {
+   "class": "PROCESS",
+   "why": "the advocate ran (state)"
+  },
+  "source ledger complete": {
+   "class": "PROCESS",
+   "why": "record completeness"
+  },
+  "source-list entries match their registry records": {
+   "class": "FINDING",
+   "why": "a source-list entry against its registry record"
+  },
+  "sources are identifiable on the page": {
+   "class": "FINDING",
+   "why": "the page's source entries against the sources"
+  },
+  "sources checked for corrections": {
+   "class": "PROCESS",
+   "why": "correction lookups (state)"
+  },
+  "sources we hold": {
+   "class": "PROCESS",
+   "why": "holdings record"
+  },
+  "sources with no resolvable identifier": {
+   "class": "FINDING",
+   "why": "a source on the page against the registries"
+  },
+  "spend on this issue": {
+   "class": "PROCESS",
+   "why": "spend state"
+  },
+  "stated counts match their lists": {
+   "class": "PROCESS",
+   "why": "page-internal count lint"
+  },
+  "study-design characterisations": {
+   "class": "FINDING",
+   "why": "a page characterisation of a study's design against the source"
+  },
+  "subhead counts corroborated": {
+   "class": "PROCESS",
+   "why": "page-internal count lint"
+  },
+  "the correction history is checked": {
+   "class": "PROCESS",
+   "why": "correction records"
+  },
+  "the ledger knows what the library holds": {
+   "class": "PROCESS",
+   "why": "library state"
+  },
+  "the list a reader sees carries nothing unused": {
+   "class": "PROCESS",
+   "why": "source-list hygiene"
+  },
+  "those quotations are in the bytes": {
+   "class": "FINDING",
+   "why": "a quotation against the source's bytes"
+  },
+  "universal claims — scope named?": {
+   "class": "PROCESS",
+   "why": "page-internal lint"
+  },
+  "universal negatives searched against the library": {
+   "class": "FINDING",
+   "why": "a page's universal negative against the held library"
+  },
+  "unknowability claims searched the registries": {
+   "class": "FINDING",
+   "why": "a page claim of unknowability against the registries"
+  },
+  "unread corrections noted on the page": {
+   "class": "FINDING",
+   "why": "a claim bound to a corrected source against that source's correction status"
+  },
+  "what the sources show": {
+   "class": "PROCESS",
+   "why": "premise record"
+  }
+ }
+}

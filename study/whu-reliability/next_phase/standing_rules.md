@@ -57,6 +57,7 @@ the three cases in §9.
 - Each fix gets a patch-ledger entry and a deviations row; every commit is pushed to main and the push is checked
   for objects transferred.
 - A file holding several fixes is committed fix by fix (the earlier fix's hunks alone first), never as a mixed commit.
+- **Before any freeze, the scoring code is run on a small synthetic set with known answers (including correct items and process-only rows) and must score it exactly** (advisor's ruling on P241, 2026-11-29). The planted-errors test's freezes (1940eae, 31896b5, 39be767) lacked it: a $0 smoke test with synthetic replies ran only before the last, checking that the code ran, not that it scored known answers; two defects passed (process rows counted as catches; the changecheck read the wrong field). tests/test_planted_score_posthoc.py is the first such set.
 
 ## 7. Pre-run check before any paid call
 
